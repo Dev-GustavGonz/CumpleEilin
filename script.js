@@ -1,14 +1,6 @@
 document.addEventListener('DOMContentLoaded', () => {
-  /* ==================== FOREST MORNING SCROLL-PARALLAX ENGINE ==================== */
-  const skyMorning = document.getElementById('scene-sky-morning');
-  const starsLayer = document.getElementById('scene-stars');
-  const sunWrap = document.getElementById('scene-sun-wrap');
-  const layerFar = document.getElementById('layer-far');
-  const layerMidFar = document.getElementById('layer-mid-far');
-  const layerMid = document.getElementById('layer-mid');
-  const layerNear = document.getElementById('layer-near');
+  /* ==================== PHOTOREALISTIC BEACH SCROLL-PARALLAX ENGINE ==================== */
   const scrimEl = document.getElementById('scene-scrim');
-
   let ticking = false;
 
   function updateParallax() {
@@ -16,43 +8,15 @@ document.addEventListener('DOMContentLoaded', () => {
     const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
     const raw = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
 
-    // Curva suavizada para que la noche predomine arriba y el amanecer florezca al bajar
-    const morningProgress = Math.pow(raw, 1.35);
+    // Transición suave de noche profunda arriba -> amanecer y playa realista soleada abajo
+    const easedPct = Math.pow(raw, 2.0) * 100;
+    const zoomScale = 1.08 - raw * 0.08;
 
-    // 1. Cielo: noche -> amanecer menta/crema
-    if (skyMorning) skyMorning.style.opacity = morningProgress.toFixed(3);
-    if (starsLayer) starsLayer.style.opacity = Math.max(0, 1 - raw * 1.65).toFixed(3);
+    document.documentElement.style.setProperty('--bg-scroll-y', `${easedPct.toFixed(2)}%`);
+    document.documentElement.style.setProperty('--bg-scale', zoomScale.toFixed(4));
 
-    // 2. Sol naciente: sube detrás de las montañas centrales y expande su halo
-    if (sunWrap) {
-      const sunY = 140 - morningProgress * 265; // sube desde +140px hasta -125px
-      const sunScale = 0.72 + morningProgress * 0.48;
-      sunWrap.style.transform = `translate(-50%, ${sunY.toFixed(1)}px) scale(${sunScale.toFixed(3)})`;
-      sunWrap.style.opacity = Math.min(1, Math.max(0, (raw - 0.12) * 1.45)).toFixed(3);
-    }
-
-    // 3. Capas de montañas y bosques tropicales (paralaje vertical estilo Forest Morning):
-    // Arriba (raw=0) las laderas frontales están elevadas cerrando el valle; al bajar descienden revelando el paisaje
-    if (layerNear) {
-      const yNear = -105 + raw * 155;
-      layerNear.style.transform = `translateY(${yNear.toFixed(1)}px)`;
-    }
-    if (layerMid) {
-      const yMid = -65 + raw * 105;
-      layerMid.style.transform = `translateY(${yMid.toFixed(1)}px)`;
-    }
-    if (layerMidFar) {
-      const yMidFar = -35 + raw * 65;
-      layerMidFar.style.transform = `translateY(${yMidFar.toFixed(1)}px)`;
-    }
-    if (layerFar) {
-      const yFar = -15 + raw * 35;
-      layerFar.style.transform = `translateY(${yFar.toFixed(1)}px)`;
-    }
-
-    // 4. Velo nocturno: más oscuro arriba, más luminoso al amanecer
     if (scrimEl) {
-      const scrimOpacity = Math.max(0.24, 0.85 - morningProgress * 0.58);
+      const scrimOpacity = Math.max(0.18, 0.9 - Math.pow(raw, 1.35) * 0.72);
       scrimEl.style.opacity = scrimOpacity.toFixed(3);
     }
   }
