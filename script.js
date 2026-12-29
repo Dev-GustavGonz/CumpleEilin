@@ -1,16 +1,16 @@
 document.addEventListener('DOMContentLoaded', () => {
   /* ==================== SCROLL-SYNCED NIGHT-TO-DAY BACKGROUND ==================== */
-  /* Curva suavizada (x^1.65) para ampliar la zona oscura de noche al inicio */
+  /* Curva suavizada (x^2.2) para que la noche predomine en la parte superior */
   const scrimEl = document.querySelector('.beach-scrim');
   function updateBgScroll() {
     const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
     const raw = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
-    const easedPct = Math.pow(raw, 1.65) * 100;
+    const easedPct = Math.pow(raw, 2.2) * 100;
     document.documentElement.style.setProperty('--bg-scroll-y', `${easedPct.toFixed(2)}%`);
 
     if (scrimEl) {
-      // Oscuridad más amplia en la parte superior, se aclara gradualmente al bajar a la playa
-      const darkness = Math.max(0.18, 0.72 - raw * 0.54);
+      // Noche profunda predominante arriba, aclarándose al llegar a la galería/playa
+      const darkness = Math.max(0.18, 0.92 - Math.pow(raw, 1.4) * 0.74);
       scrimEl.style.opacity = darkness.toFixed(2);
     }
   }
@@ -67,13 +67,8 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   };
 
-  function startMusicIfPaused() {
-    if (ytPlayer && typeof ytPlayer.playVideo === 'function') {
-      if (!isPlaying) ytPlayer.playVideo();
-    } else {
-      pendingPlay = true;
-    }
-  }
+  /* ==================== MUSIC BUTTON STATE ==================== */
+  // La música inicia desde el botón flotante #music-toggle-btn
 
   musicBtn.addEventListener('click', () => {
     if (!ytPlayer || typeof ytPlayer.playVideo !== 'function') {
@@ -166,28 +161,7 @@ document.addEventListener('DOMContentLoaded', () => {
     setTimeout(() => launchConfetti(55), 350);
   }
 
-  /* ==================== CELEBRATE / WISH BUTTONS ==================== */
-  const celebrateBtn = document.getElementById('celebrate-btn');
-  const wishFeedback = document.getElementById('wish-feedback');
-  const moreConfettiBtn = document.getElementById('more-confetti-btn');
-
-  const wishesMessages = [
-    '✨ ¡Deseo pedido! Que este nuevo año te traiga calma, alegría y sueños cumplidos.',
-    '🌊 ¡Salud por ti, Eilin! Que nunca falten las risas ni los buenos momentos.',
-    '🌙 ¡Que sigas brillando siempre a tu manera!',
-  ];
-  let wishClickCount = 0;
-
-  celebrateBtn.addEventListener('click', () => {
-    wishFeedback.textContent = wishesMessages[wishClickCount % wishesMessages.length];
-    wishClickCount++;
-    launchConfetti(110);
-    startMusicIfPaused();
-  });
-
-  moreConfettiBtn.addEventListener('click', () => {
-    launchConfetti(105);
-  });
+  /* ==================== CONFETTI ON HERO PHOTO CLICK ==================== */
 
   /* ==================== LIGHTBOX FOR ALL INTEGRATED PHOTOS ==================== */
   const photoTriggers = Array.from(document.querySelectorAll('.photo-trigger'));
