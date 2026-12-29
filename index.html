@@ -24,9 +24,20 @@
   <!-- Confetti Canvas -->
   <canvas id="confetti-canvas" aria-hidden="true"></canvas>
 
+  <!-- Floating Music Player Control (Diomedes Díaz - Cumpleaños) -->
+  <div class="music-player-bar" id="music-player-bar">
+    <button type="button" id="music-toggle-btn" class="music-btn" aria-pressed="false">
+      <span class="music-bars" aria-hidden="true">
+        <span></span><span></span><span></span>
+      </span>
+      <span id="music-btn-label">🎵 Escuchar canción</span>
+    </button>
+    <div id="yt-player-container" class="yt-hidden-container" aria-hidden="true"></div>
+  </div>
+
   <main class="page-wrapper">
     <!-- ==================== HERO ==================== -->
-    <header class="hero container">
+    <header class="hero section-full container">
       <div class="hero-text">
         <span class="badge-ocean">🌙 Bajo las estrellas · Tu día especial</span>
         <h1 class="hero-title">
@@ -65,7 +76,7 @@
     </header>
 
     <!-- ==================== DEDICATORIA + FEATURED PORTRAIT ==================== -->
-    <section class="container story-section" aria-labelledby="letter-heading">
+    <section class="container story-section section-full" aria-labelledby="letter-heading">
       <div class="story-grid">
         <article class="letter-panel">
           <span class="section-kicker">Para ti, Eilin</span>
@@ -101,7 +112,7 @@
     </section>
 
     <!-- ==================== BALANCED BENTO GALLERY (6 PHOTOS) ==================== -->
-    <section id="galeria" class="container gallery-section" aria-labelledby="gallery-heading">
+    <section id="galeria" class="container gallery-section section-full" aria-labelledby="gallery-heading">
       <div class="section-head">
         <span class="section-kicker">Recuerdos</span>
         <h2 id="gallery-heading" class="section-title">Momentos que quedan</h2>
@@ -177,7 +188,7 @@
     </section>
 
     <!-- ==================== FOOTER ==================== -->
-    <footer class="container footer-section">
+    <footer class="container footer-section section-full">
       <div class="footer-box">
         <h2 class="footer-title">¡Feliz vuelta al sol, <span class="nowrap">Eilin! 🌙🌊</span></h2>
         <p class="footer-sub">Que la vida siempre te regale cielos estrellados y mares en calma.</p>

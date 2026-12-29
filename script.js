@@ -1,13 +1,92 @@
 document.addEventListener('DOMContentLoaded', () => {
   /* ==================== SCROLL-SYNCED NIGHT-TO-DAY BACKGROUND ==================== */
+  /* Curva suavizada (x^1.65) para ampliar la zona oscura de noche al inicio */
+  const scrimEl = document.querySelector('.beach-scrim');
   function updateBgScroll() {
     const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-    const pct = maxScroll > 0 ? Math.min(100, Math.max(0, (window.scrollY / maxScroll) * 100)) : 0;
-    document.documentElement.style.setProperty('--bg-scroll-y', `${pct.toFixed(2)}%`);
+    const raw = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
+    const easedPct = Math.pow(raw, 1.65) * 100;
+    document.documentElement.style.setProperty('--bg-scroll-y', `${easedPct.toFixed(2)}%`);
+
+    if (scrimEl) {
+      // Oscuridad más amplia en la parte superior, se aclara gradualmente al bajar a la playa
+      const darkness = Math.max(0.18, 0.72 - raw * 0.54);
+      scrimEl.style.opacity = darkness.toFixed(2);
+    }
   }
   updateBgScroll();
   window.addEventListener('scroll', updateBgScroll, { passive: true });
   window.addEventListener('resize', updateBgScroll);
+
+  /* ==================== YOUTUBE SONG PLAYER (DIOMEDES DÍAZ) ==================== */
+  const musicBtn = document.getElementById('music-toggle-btn');
+  const musicLabel = document.getElementById('music-btn-label');
+  let ytPlayer = null;
+  let isPlaying = false;
+  let pendingPlay = false;
+
+  const ytScript = document.createElement('script');
+  ytScript.src = 'https://www.youtube.com/iframe_api';
+  document.head.appendChild(ytScript);
+
+  window.onYouTubeIframeAPIReady = () => {
+    ytPlayer = new YT.Player('yt-player-container', {
+      height: '1',
+      width: '1',
+      videoId: 'YJ84U_30GRM',
+      playerVars: {
+        autoplay: 0,
+        loop: 1,
+        playlist: 'YJ84U_30GRM',
+        playsinline: 1,
+      },
+      events: {
+        onReady: () => {
+          if (pendingPlay) {
+            ytPlayer.playVideo();
+            pendingPlay = false;
+          }
+        },
+        onStateChange: (event) => {
+          if (event.data === YT.PlayerState.PLAYING) {
+            isPlaying = true;
+            musicBtn.classList.add('is-playing');
+            musicBtn.setAttribute('aria-pressed', 'true');
+            musicLabel.textContent = 'Pausar canción';
+          } else if (
+            event.data === YT.PlayerState.PAUSED ||
+            event.data === YT.PlayerState.ENDED
+          ) {
+            isPlaying = false;
+            musicBtn.classList.remove('is-playing');
+            musicBtn.setAttribute('aria-pressed', 'false');
+            musicLabel.textContent = '🎵 Escuchar canción';
+          }
+        },
+      },
+    });
+  };
+
+  function startMusicIfPaused() {
+    if (ytPlayer && typeof ytPlayer.playVideo === 'function') {
+      if (!isPlaying) ytPlayer.playVideo();
+    } else {
+      pendingPlay = true;
+    }
+  }
+
+  musicBtn.addEventListener('click', () => {
+    if (!ytPlayer || typeof ytPlayer.playVideo !== 'function') {
+      pendingPlay = true;
+      musicLabel.textContent = 'Cargando canción...';
+      return;
+    }
+    if (isPlaying) {
+      ytPlayer.pauseVideo();
+    } else {
+      ytPlayer.playVideo();
+    }
+  });
 
   /* ==================== CONFETTI (MOONLIGHT GOLD & SEAFOAM PALETTE) ==================== */
   const canvas = document.getElementById('confetti-canvas');
@@ -103,6 +182,7 @@ document.addEventListener('DOMContentLoaded', () => {
     wishFeedback.textContent = wishesMessages[wishClickCount % wishesMessages.length];
     wishClickCount++;
     launchConfetti(110);
+    startMusicIfPaused();
   });
 
   moreConfettiBtn.addEventListener('click', () => {
