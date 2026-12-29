@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Feliz Cumpleaños, Eilin ✨</title>
+  <meta name="description" content="Una página especial de feliz cumpleaños para mi mejor amiga, Eilin." />
+  <meta name="theme-color" content="#0B0C10" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Confetti Canvas -->
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Ambient Glows -->
+  <div class="ambient-glow glow-top" aria-hidden="true"></div>
+  <div class="ambient-glow glow-mid" aria-hidden="true"></div>
+
+  <main class="page-wrapper">
+    <!-- ==================== HERO (DARK EDITORIAL + INTEGRATED PHOTO) ==================== -->
+    <header class="hero container">
+      <div class="hero-text">
+        <span class="badge-gold">Edición Especial · Hoy Celebramos a</span>
+        <h1 class="hero-title">
+          Feliz Cumpleaños,<br />
+          <span class="text-gradient">Eilin</span>
+        </h1>
+        <p class="hero-subtitle">
+          Un año más de vida para mi mejor amiga. Gracias por tu luz, tus risas
+          y cada momento inolvidable que hace que la vida contigo sea mejor.
+        </p>
+
+        <div class="hero-actions">
+          <button type="button" id="celebrate-btn" class="btn btn-gold">
+            <span>✨ Pedir un deseo</span>
+          </button>
+          <a href="#galeria" class="btn btn-ghost">
+            Ver recuerdos
+          </a>
+        </div>
+
+        <p id="wish-feedback" class="wish-feedback" role="status" aria-live="polite"></p>
+      </div>
+
+      <div class="hero-media">
+        <figure class="hero-photo-frame photo-trigger" data-index="0">
+          <img
+            src="fotos/WhatsApp Image 2026-12-29 at 2.06.59 PM (2).jpeg"
+            alt="Eilin sonriendo con un pastel de cumpleaños y una vela de chispa"
+          />
+          <div class="photo-scrim"></div>
+          <figcaption class="hero-photo-caption">
+            <span class="caption-tag">🎂 ¡Que nunca falte la chispa!</span>
+          </figcaption>
+        </figure>
+      </div>
+    </header>
+
+    <!-- ==================== DEDICATORIA + FEATURED PORTRAITS ==================== -->
+    <section class="container story-section" aria-labelledby="letter-heading">
+      <div class="story-grid">
+        <article class="letter-panel">
+          <span class="section-kicker">Para mi mejor amiga</span>
+          <h2 id="letter-heading" class="section-title">Un año más brillando</h2>
+          <div class="letter-copy">
+            <p>
+              Querida Eilin, hoy celebramos a una de las personas más auténticas,
+              fuertes y especiales de mi vida: <strong>tú</strong>.
+            </p>
+            <p>
+              Gracias por cada risa hasta quedarnos sin aire, por estar en las buenas
+              y en las difíciles, y por convertir cualquier día común en un recuerdo
+              que vale oro. Siempre voy a estar aquí para celebrar tus metas y
+              acompañarte en lo que venga.
+            </p>
+            <p class="letter-sign">
+              Que este nuevo año te traiga todo lo bonito que mereces. ¡Te quiero muchísimo! 🥂
+            </p>
+          </div>
+        </article>
+
+        <div class="story-photos">
+          <figure class="integrated-card photo-trigger" data-index="1">
+            <img
+              src="fotos/WhatsApp Image 2026-12-29 at 2.06.59 PM (4).jpeg"
+              alt="Eilin con toga y birrete el día de la graduación"
+              loading="lazy"
+            />
+            <div class="photo-scrim"></div>
+            <figcaption class="card-caption">Orgullo total en la graduación 🎓</figcaption>
+          </figure>
+
+          <figure class="integrated-card photo-trigger" data-index="2">
+            <img
+              src="fotos/WhatsApp Image 2026-12-29 at 2.06.59 PM.jpeg"
+              alt="Retrato de Eilin con sus rizos naturales"
+              loading="lazy"
+            />
+            <div class="photo-scrim"></div>
+            <figcaption class="card-caption">Siempre radiante ✨</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== WISHES STRIP ==================== -->
+    <section class="container wishes-section" aria-labelledby="wishes-heading">
+      <div class="section-head">
+        <span class="section-kicker">Mis deseos para ti</span>
+        <h2 id="wishes-heading" class="section-title">Toca cada tarjeta</h2>
+      </div>
+
+      <div class="wishes-grid">
+        <button type="button" class="wish-tile" aria-expanded="false">
+          <span class="wish-top">
+            <span class="wish-icon" aria-hidden="true">🌟</span>
+            <span class="wish-label">Aventuras</span>
+          </span>
+          <span class="wish-detail">Que nunca te falten viajes, planes espontáneos y noches inolvidables.</span>
+        </button>
+
+        <button type="button" class="wish-tile" aria-expanded="false">
+          <span class="wish-top">
+            <span class="wish-icon" aria-hidden="true">🥂</span>
+            <span class="wish-label">Éxitos</span>
+          </span>
+          <span class="wish-detail">Que cada meta que te propongas se cumpla con creces. ¡Eres imparable!</span>
+        </button>
+
+        <button type="button" class="wish-tile" aria-expanded="false">
+          <span class="wish-top">
+            <span class="wish-icon" aria-hidden="true">😂</span>
+            <span class="wish-label">Risas</span>
+          </span>
+          <span class="wish-detail">Que sigamos riéndonos de todo y por todo, como siempre.</span>
+        </button>
+
+        <button type="button" class="wish-tile" aria-expanded="false">
+          <span class="wish-top">
+            <span class="wish-icon" aria-hidden="true">🤍</span>
+            <span class="wish-label">Amistad</span>
+          </span>
+          <span class="wish-detail">Que nuestra amistad siga intacta año tras año, pase lo que pase.</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== INTEGRATED BENTO GALLERY ==================== -->
+    <section id="galeria" class="container gallery-section" aria-labelledby="gallery-heading">
+      <div class="section-head">
+        <span class="section-kicker">Galería</span>
+        <h2 id="gallery-heading" class="section-title">Nuestros Recuerdos</h2>
+        <p class="section-desc">Toca cualquier foto para abrirla en pantalla completa</p>
+      </div>
+
+      <div class="bento-gallery">
+        <!-- Wide / Group shot -->
+        <figure class="bento-item bento-wide photo-trigger" data-index="3">
+          <img
+            src="fotos/WhatsApp Image 2026-12-29 at 2.06.59 PM (3).jpeg"
+            alt="Foto juntos con toga y birrete de graduación"
+            loading="lazy"
+          />
+          <div class="photo-scrim"></div>
+          <figcaption class="card-caption">Metas cumplidas juntos 🎓💙</figcaption>
+        </figure>
+
+        <!-- Portrait -->
+        <figure class="bento-item photo-trigger" data-index="4">
+          <img
+            src="fotos/WhatsApp Image 2026-12-29 at 2.06.58 PM.jpeg"
+            alt="Selfie de Eilin con lentes y actitud"
+            loading="lazy"
+          />
+          <div class="photo-scrim"></div>
+          <figcaption class="card-caption">Actitud al 100% 😎</figcaption>
+        </figure>
+
+        <!-- Portrait -->
+        <figure class="bento-item photo-trigger" data-index="5">
+          <img
+            src="fotos/WhatsApp Image 2026-12-29 at 2.06.58 PM (1).jpeg"
+            alt="Selfie divertida de Eilin sacando la lengua"
+            loading="lazy"
+          />
+          <div class="photo-scrim"></div>
+          <figcaption class="card-caption">Tu vibra única 😜</figcaption>
+        </figure>
+
+        <!-- Wide / Group school -->
+        <figure class="bento-item bento-wide photo-trigger" data-index="6">
+          <img
+            src="fotos/WhatsApp Image 2026-12-29 at 2.06.59 PM (1).jpeg"
+            alt="Grupo de amigos sonriendo con uniforme escolar"
+            loading="lazy"
+          />
+          <div class="photo-scrim"></div>
+          <figcaption class="card-caption">Los mejores momentos del cole ✌️</figcaption>
+        </figure>
+
+        <!-- Portrait -->
+        <figure class="bento-item photo-trigger" data-index="7">
+          <img
+            src="fotos/WhatsApp Image 2026-12-29 at 2.06.58 PM (3).jpeg"
+            alt="Eilin probándose lentes nuevos"
+            loading="lazy"
+          />
+          <div class="photo-scrim"></div>
+          <figcaption class="card-caption">Estrenando estilo 🤓</figcaption>
+        </figure>
+
+        <!-- Portrait -->
+        <figure class="bento-item photo-trigger" data-index="8">
+          <img
+            src="fotos/WhatsApp Image 2026-12-29 at 2.07.00 PM.jpeg"
+            alt="Foto grupal en círculo el día de graduación"
+            loading="lazy"
+          />
+          <div class="photo-scrim"></div>
+          <figcaption class="card-caption">¡El mejor equipo! 🙌</figcaption>
+        </figure>
+
+        <!-- Wide / Chill selfie -->
+        <figure class="bento-item bento-full photo-trigger" data-index="9">
+          <img
+            src="fotos/WhatsApp Image 2026-12-29 at 2.06.58 PM (2).jpeg"
+            alt="Selfie divertida descansando juntos"
+            loading="lazy"
+          />
+          <div class="photo-scrim"></div>
+          <figcaption class="card-caption">Momentos chill que valen oro 🤍</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="container footer-section">
+      <div class="footer-box">
+        <h2 class="footer-title">¡Feliz vuelta al sol, Eilin! 🎂</h2>
+        <p class="footer-sub">Brindemos por muchos años más de amistad.</p>
+        <button type="button" id="more-confetti-btn" class="btn btn-gold">
+          🎉 Lanzar más confeti
+        </button>
+      </div>
+    </footer>
+  </main>
+
+  <!-- ==================== LIGHTBOX MODAL ==================== -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Visor de fotos" hidden>
+    <button type="button" id="lightbox-close" class="lightbox-btn lightbox-close" aria-label="Cerrar">✕</button>
+    <button type="button" id="lightbox-prev" class="lightbox-btn lightbox-prev" aria-label="Anterior">‹</button>
+    <div class="lightbox-frame">
+      <img id="lightbox-img" src="" alt="" />
+      <p id="lightbox-caption" class="lightbox-caption"></p>
+    </div>
+    <button type="button" id="lightbox-next" class="lightbox-btn lightbox-next" aria-label="Siguiente">›</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
