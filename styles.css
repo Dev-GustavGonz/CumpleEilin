@@ -58,9 +58,10 @@ body {
   background-color: var(--sky-space);
   background-image: url('fondo-playa.jpg');
   background-size: cover;
-  background-position: center center;
+  background-position: right var(--bg-scroll-y, 0%);
   background-repeat: no-repeat;
   pointer-events: none;
+  will-change: background-position;
 }
 
 .beach-scrim {
@@ -69,9 +70,9 @@ body {
   z-index: 1;
   background: linear-gradient(
     180deg,
-    rgba(5, 8, 20, 0.45) 0%,
-    rgba(5, 10, 24, 0.28) 50%,
-    rgba(5, 10, 24, 0.42) 100%
+    rgba(5, 8, 20, 0.28) 0%,
+    rgba(5, 10, 24, 0.14) 50%,
+    rgba(5, 10, 24, 0.22) 100%
   );
   pointer-events: none;
 }
@@ -123,6 +124,7 @@ h1, h2, h3 {
 .section-head {
   text-align: center;
   margin-bottom: 1.75rem;
+  text-shadow: 0 2px 14px rgba(5, 10, 24, 0.78);
 }
 
 .section-desc {
@@ -518,7 +520,7 @@ h1, h2, h3 {
 /* ==================== DESKTOP & TABLET BREAKPOINTS ==================== */
 @media (min-width: 820px) {
   .beach-bg {
-    background-position: center 58%;
+    background-position: center var(--bg-scroll-y, 0%);
   }
 
   .container {

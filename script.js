@@ -1,4 +1,14 @@
 document.addEventListener('DOMContentLoaded', () => {
+  /* ==================== SCROLL-SYNCED NIGHT-TO-DAY BACKGROUND ==================== */
+  function updateBgScroll() {
+    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = maxScroll > 0 ? Math.min(100, Math.max(0, (window.scrollY / maxScroll) * 100)) : 0;
+    document.documentElement.style.setProperty('--bg-scroll-y', `${pct.toFixed(2)}%`);
+  }
+  updateBgScroll();
+  window.addEventListener('scroll', updateBgScroll, { passive: true });
+  window.addEventListener('resize', updateBgScroll);
+
   /* ==================== CONFETTI (MOONLIGHT GOLD & SEAFOAM PALETTE) ==================== */
   const canvas = document.getElementById('confetti-canvas');
   const ctx = canvas.getContext('2d');
