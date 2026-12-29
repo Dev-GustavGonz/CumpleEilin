@@ -1,27 +1,29 @@
 /* ==========================================================================
-   PALETA OSCURA EDITORIAL (Estilo Barbería Moderna / Lujo Cálido)
-   - Fondo principal: Obsidiana (#0B0C10)
-   - Superficies / Tarjetas: Carbón elevado (#14161E)
-   - Bordes sutiles: rgba(230, 184, 125, 0.22) / rgba(255, 255, 255, 0.08)
-   - Acento principal: Oro Champán (#E6B87D) -> degradado a Ámbar (#F2D2A2)
-   - Acento secundario: Rosa Dorado suave (#D9889B)
-   - Texto principal: Marfil cálido (#F5F3EE)
-   - Texto secundario: Gris pizarra (#9DA3B4)
+   PALETA NOCHE ESTRELLADA → PLAYA A LA LUZ DE LA LUNA
+   - Cielo nocturno (arriba): Azul espacial (#050814 -> #091529)
+   - Transición océano: Azul profundo (#0E2A47 -> #145873 -> #24849B)
+   - Acentos playa nocturna: Arena cálida / Oro lunar (#F3D299) & Turquesa espuma (#7ED4D8)
+   - Superficies: Cristal nocturno translúcido (rgba(10, 22, 42, 0.65))
+   - Texto: Blanco luz de luna (#F4F7FA) y Bruma marina (#A9C0D3)
    ========================================================================== */
 
 :root {
-  --bg-obsidian: #0B0C10;
-  --bg-charcoal: #14161E;
-  --bg-card: #191C26;
-  --border-subtle: rgba(255, 255, 255, 0.09);
-  --border-gold: rgba(230, 184, 125, 0.35);
+  --sky-space: #050814;
+  --sky-midnight: #091529;
+  --ocean-deep: #0E2A47;
+  --ocean-teal: #145873;
+  --seafoam: #7ED4D8;
+  --sand-gold: #F3D299;
+  --sand-warm: #E8CFA8;
+  --coral-shell: #E89E84;
 
-  --gold: #E6B87D;
-  --gold-light: #F3D5A8;
-  --rose-gold: #D9889B;
+  --surface-glass: rgba(9, 21, 41, 0.68);
+  --surface-glass-strong: rgba(11, 26, 50, 0.82);
+  --border-mist: rgba(126, 212, 216, 0.22);
+  --border-sand: rgba(243, 210, 153, 0.35);
 
-  --text-ivory: #F5F3EE;
-  --text-muted: #9DA3B4;
+  --text-moon: #F4F7FA;
+  --text-mist: #B2C6D9;
 
   --font-display: 'Playfair Display', Georgia, serif;
   --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
@@ -44,12 +46,22 @@ html {
 
 body {
   margin: 0;
-  background-color: var(--bg-obsidian);
-  color: var(--text-ivory);
+  color: var(--text-moon);
   font-family: var(--font-body);
   line-height: 1.6;
   overflow-x: hidden;
   position: relative;
+  /* Gradiente continuo: espacio nocturno arriba -> mar y playa al bajar */
+  background: linear-gradient(
+    180deg,
+    #050814 0%,
+    #081326 24%,
+    #0C233E 52%,
+    #113B59 76%,
+    #175873 90%,
+    #2E383B 100%
+  );
+  min-height: 100vh;
 }
 
 #confetti-canvas {
@@ -61,37 +73,75 @@ body {
   z-index: 999;
 }
 
-/* Ambient subtle luxury glows */
-.ambient-glow {
-  position: fixed;
-  border-radius: 50%;
-  filter: blur(110px);
+/* ==================== NIGHT SKY STARS & MOON ==================== */
+.night-sky {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 75vh;
   pointer-events: none;
+  overflow: hidden;
   z-index: 0;
-  opacity: 0.22;
 }
 
-.glow-top {
-  width: 340px;
-  height: 340px;
-  background: var(--gold);
-  top: -120px;
-  right: -80px;
+.stars {
+  position: absolute;
+  inset: 0;
+  background-repeat: repeat;
 }
 
-.glow-mid {
-  width: 320px;
-  height: 320px;
-  background: var(--rose-gold);
-  bottom: 15%;
-  left: -120px;
-  opacity: 0.14;
+.stars-sm {
+  background-image:
+    radial-gradient(1px 1px at 15% 20%, rgba(255, 255, 255, 0.85), transparent),
+    radial-gradient(1.2px 1.2px at 42% 12%, rgba(246, 227, 186, 0.8), transparent),
+    radial-gradient(1px 1px at 78% 28%, rgba(255, 255, 255, 0.75), transparent),
+    radial-gradient(1px 1px at 88% 8%, rgba(126, 212, 216, 0.8), transparent),
+    radial-gradient(1.2px 1.2px at 26% 52%, rgba(255, 255, 255, 0.6), transparent),
+    radial-gradient(1px 1px at 64% 48%, rgba(246, 227, 186, 0.65), transparent);
+  background-size: 260px 260px;
+  animation: twinkle 5s ease-in-out infinite alternate;
 }
 
+.stars-md {
+  background-image:
+    radial-gradient(1.8px 1.8px at 10% 35%, rgba(246, 227, 186, 0.9), transparent),
+    radial-gradient(1.5px 1.5px at 55% 22%, rgba(255, 255, 255, 0.85), transparent),
+    radial-gradient(1.8px 1.8px at 90% 42%, rgba(126, 212, 216, 0.85), transparent);
+  background-size: 380px 380px;
+  animation: twinkle 7s ease-in-out infinite alternate-reverse;
+}
+
+.moon-glow {
+  position: absolute;
+  top: -70px;
+  right: -50px;
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(246, 227, 186, 0.22) 0%, rgba(126, 212, 216, 0.06) 45%, transparent 72%);
+}
+
+.crescent-moon {
+  position: absolute;
+  top: 22px;
+  right: 22px;
+  width: 46px;
+  height: 46px;
+  opacity: 0.85;
+  filter: drop-shadow(0 0 14px rgba(246, 227, 186, 0.45));
+}
+
+@keyframes twinkle {
+  0% { opacity: 0.55; }
+  100% { opacity: 1; }
+}
+
+/* ==================== LAYOUT ==================== */
 .page-wrapper {
   position: relative;
-  z-index: 1;
-  padding-bottom: 3.5rem;
+  z-index: 2;
+  padding-bottom: 11rem; /* espacio para la orilla de la playa abajo */
 }
 
 .container {
@@ -101,7 +151,6 @@ body {
   padding: 2.25rem 1.15rem;
 }
 
-/* ==================== TYPOGRAPHY & BUTTONS ==================== */
 h1, h2, h3 {
   font-family: var(--font-display);
   margin: 0;
@@ -114,13 +163,13 @@ h1, h2, h3 {
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--gold);
+  color: var(--seafoam);
   margin-bottom: 0.45rem;
 }
 
 .section-title {
-  font-size: clamp(1.8rem, 5vw, 2.6rem);
-  color: var(--text-ivory);
+  font-size: clamp(1.8rem, 5vw, 2.55rem);
+  color: var(--text-moon);
 }
 
 .section-head {
@@ -130,7 +179,7 @@ h1, h2, h3 {
 
 .section-desc {
   margin: 0.45rem 0 0;
-  color: var(--text-muted);
+  color: var(--text-mist);
   font-size: 0.95rem;
 }
 
@@ -148,7 +197,7 @@ h1, h2, h3 {
   text-decoration: none;
   cursor: pointer;
   border: 1px solid transparent;
-  transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
   user-select: none;
 }
 
@@ -156,53 +205,55 @@ h1, h2, h3 {
   transform: scale(0.97);
 }
 
-.btn-gold {
-  background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
-  color: #0B0C10;
-  box-shadow: 0 8px 24px rgba(230, 184, 125, 0.25);
+.btn-sand {
+  background: linear-gradient(135deg, var(--sand-gold) 0%, var(--sand-warm) 100%);
+  color: #07101F;
+  box-shadow: 0 8px 24px rgba(243, 210, 153, 0.25);
 }
 
-.btn-gold:hover {
+.btn-sand:hover {
   transform: translateY(-2px);
-  box-shadow: 0 12px 28px rgba(230, 184, 125, 0.35);
+  box-shadow: 0 12px 28px rgba(243, 210, 153, 0.36);
 }
 
 .btn-ghost {
-  background-color: rgba(255, 255, 255, 0.04);
-  color: var(--text-ivory);
-  border-color: var(--border-gold);
+  background-color: rgba(126, 212, 216, 0.08);
+  color: var(--text-moon);
+  border-color: var(--border-mist);
+  backdrop-filter: blur(8px);
 }
 
 .btn-ghost:hover {
-  background-color: rgba(230, 184, 125, 0.12);
+  background-color: rgba(126, 212, 216, 0.18);
   transform: translateY(-2px);
 }
 
-/* ==================== HERO SECTION ==================== */
+/* ==================== HERO ==================== */
 .hero {
   display: grid;
   grid-template-columns: 1fr;
   gap: 1.75rem;
   align-items: center;
-  padding-top: 1.75rem;
+  padding-top: 2rem;
 }
 
 .hero-text {
   text-align: center;
 }
 
-.badge-gold {
+.badge-ocean {
   display: inline-block;
   padding: 0.35rem 0.95rem;
   border-radius: var(--radius-pill);
-  border: 1px solid var(--border-gold);
-  background: rgba(230, 184, 125, 0.08);
-  color: var(--gold-light);
+  border: 1px solid var(--border-mist);
+  background: rgba(126, 212, 216, 0.1);
+  color: var(--seafoam);
   font-size: 0.78rem;
   font-weight: 600;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.07em;
   text-transform: uppercase;
   margin-bottom: 1rem;
+  backdrop-filter: blur(6px);
 }
 
 .hero-title {
@@ -212,7 +263,7 @@ h1, h2, h3 {
 }
 
 .text-gradient {
-  background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 50%, var(--rose-gold) 100%);
+  background: linear-gradient(135deg, var(--sand-gold) 0%, #FFE8C2 45%, var(--seafoam) 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -222,7 +273,7 @@ h1, h2, h3 {
 .hero-subtitle {
   margin: 0 auto 1.5rem;
   max-width: 46ch;
-  color: var(--text-muted);
+  color: var(--text-mist);
   font-size: clamp(0.98rem, 2.8vw, 1.1rem);
 }
 
@@ -236,7 +287,7 @@ h1, h2, h3 {
 .wish-feedback {
   min-height: 1.5rem;
   margin: 0.9rem 0 0;
-  color: var(--gold-light);
+  color: var(--sand-gold);
   font-size: 0.95rem;
   font-weight: 500;
 }
@@ -244,7 +295,7 @@ h1, h2, h3 {
 /* Integrated Hero Photo */
 .hero-media {
   width: 100%;
-  max-width: 420px;
+  max-width: 410px;
   margin: 0 auto;
 }
 
@@ -253,10 +304,10 @@ h1, h2, h3 {
   margin: 0;
   border-radius: var(--radius-lg);
   overflow: hidden;
-  border: 1px solid var(--border-gold);
+  border: 1px solid var(--border-sand);
   aspect-ratio: 4 / 5;
-  background-color: var(--bg-charcoal);
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+  background-color: var(--sky-midnight);
+  box-shadow: 0 24px 60px rgba(3, 8, 20, 0.7);
   cursor: pointer;
 }
 
@@ -277,9 +328,9 @@ h1, h2, h3 {
   inset: 0;
   background: linear-gradient(
     to top,
-    rgba(11, 12, 16, 0.88) 0%,
-    rgba(11, 12, 16, 0.25) 38%,
-    rgba(11, 12, 16, 0) 68%
+    rgba(5, 12, 26, 0.88) 0%,
+    rgba(5, 12, 26, 0.2) 38%,
+    rgba(5, 12, 26, 0) 68%
   );
   pointer-events: none;
 }
@@ -290,21 +341,20 @@ h1, h2, h3 {
   left: 1rem;
   right: 1rem;
   display: flex;
-  justify-content: flex-start;
 }
 
 .caption-tag {
-  background: rgba(11, 12, 16, 0.72);
+  background: rgba(5, 12, 26, 0.72);
   backdrop-filter: blur(8px);
-  border: 1px solid var(--border-gold);
-  color: var(--gold-light);
-  padding: 0.4rem 0.85rem;
+  border: 1px solid var(--border-sand);
+  color: var(--sand-gold);
+  padding: 0.4rem 0.9rem;
   border-radius: var(--radius-pill);
   font-size: 0.88rem;
   font-weight: 600;
 }
 
-/* ==================== STORY / LETTER + INTEGRATED DUO ==================== */
+/* ==================== LETTER + FEATURED PORTRAITS ==================== */
 .story-grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -312,13 +362,15 @@ h1, h2, h3 {
 }
 
 .letter-panel {
-  background: linear-gradient(180deg, var(--bg-card) 0%, var(--bg-charcoal) 100%);
-  border: 1px solid var(--border-subtle);
+  background: var(--surface-glass);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--border-mist);
   border-radius: var(--radius-lg);
-  padding: 1.75rem 1.4rem;
+  padding: 1.85rem 1.45rem;
   display: flex;
   flex-direction: column;
   justify-content: center;
+  box-shadow: 0 18px 45px rgba(4, 10, 24, 0.45);
 }
 
 .letter-copy {
@@ -327,12 +379,8 @@ h1, h2, h3 {
 
 .letter-copy p {
   margin: 0 0 1rem;
-  color: var(--text-muted);
+  color: var(--text-mist);
   font-size: 1rem;
-}
-
-.letter-copy strong {
-  color: var(--gold-light);
 }
 
 .letter-copy p:last-child {
@@ -340,7 +388,7 @@ h1, h2, h3 {
 }
 
 .letter-sign {
-  color: var(--text-ivory) !important;
+  color: var(--sand-gold) !important;
   font-weight: 600;
 }
 
@@ -355,9 +403,9 @@ h1, h2, h3 {
   margin: 0;
   border-radius: var(--radius-md);
   overflow: hidden;
-  border: 1px solid var(--border-subtle);
+  border: 1px solid var(--border-mist);
   aspect-ratio: 3 / 4;
-  background-color: var(--bg-charcoal);
+  background-color: var(--sky-midnight);
   cursor: pointer;
 }
 
@@ -380,87 +428,14 @@ h1, h2, h3 {
   bottom: 0.75rem;
   left: 0.85rem;
   right: 0.85rem;
-  color: var(--text-ivory);
+  color: var(--text-moon);
   font-size: 0.88rem;
   font-weight: 600;
   line-height: 1.25;
-  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
 }
 
-/* ==================== WISHES STRIP ==================== */
-.wishes-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 0.85rem;
-}
-
-.wish-tile {
-  background-color: var(--bg-charcoal);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-md);
-  padding: 1.2rem 1rem;
-  text-align: left;
-  color: var(--text-ivory);
-  font-family: var(--font-body);
-  cursor: pointer;
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-  transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.18s ease;
-}
-
-.wish-tile:hover {
-  border-color: var(--border-gold);
-  background-color: var(--bg-card);
-  transform: translateY(-2px);
-}
-
-.wish-tile.is-open {
-  border-color: var(--gold);
-  background: linear-gradient(180deg, rgba(230, 184, 125, 0.1) 0%, var(--bg-charcoal) 100%);
-}
-
-.wish-top {
-  display: flex;
-  align-items: center;
-  gap: 0.55rem;
-}
-
-.wish-icon {
-  font-size: 1.35rem;
-}
-
-.wish-label {
-  font-family: var(--font-display);
-  font-size: 1.15rem;
-  font-weight: 600;
-  color: var(--gold-light);
-}
-
-.wish-detail {
-  display: none;
-  font-size: 0.88rem;
-  color: var(--text-muted);
-  line-height: 1.45;
-}
-
-.wish-tile.is-open .wish-detail {
-  display: block;
-  animation: fadeInUp 0.22s ease;
-}
-
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(4px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-/* ==================== BENTO GALLERY (WELL DISTRIBUTED) ==================== */
+/* ==================== BALANCED BENTO GALLERY ==================== */
 .bento-gallery {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -472,37 +447,100 @@ h1, h2, h3 {
   margin: 0;
   border-radius: var(--radius-md);
   overflow: hidden;
-  border: 1px solid var(--border-subtle);
-  background-color: var(--bg-charcoal);
+  border: 1px solid var(--border-mist);
+  background-color: var(--ocean-deep);
   aspect-ratio: 3 / 4;
   cursor: pointer;
+  box-shadow: 0 12px 30px rgba(4, 14, 28, 0.4);
 }
 
-.bento-wide,
-.bento-full {
+.bento-wide {
   grid-column: span 2;
   aspect-ratio: 16 / 10;
 }
 
+.bento-full {
+  grid-column: span 2;
+  aspect-ratio: 4 / 3;
+}
+
+.bento-full img {
+  object-position: center 35%;
+}
+
 /* ==================== FOOTER ==================== */
 .footer-box {
-  background: linear-gradient(180deg, var(--bg-card) 0%, var(--bg-charcoal) 100%);
-  border: 1px solid var(--border-gold);
+  background: var(--surface-glass-strong);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--border-sand);
   border-radius: var(--radius-lg);
   padding: 2.25rem 1.25rem;
   text-align: center;
+  box-shadow: 0 18px 45px rgba(4, 12, 24, 0.5);
 }
 
 .footer-title {
   font-size: clamp(1.5rem, 4.5vw, 2.2rem);
-  color: var(--gold-light);
+  color: var(--sand-gold);
   margin-bottom: 0.45rem;
 }
 
 .footer-sub {
   margin: 0 0 1.25rem;
-  color: var(--text-muted);
+  color: var(--text-mist);
   font-size: 0.96rem;
+}
+
+/* ==================== MOONLIT BEACH HORIZON ==================== */
+.beach-horizon {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 280px;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.beach-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.wave-back {
+  animation: waveDriftBack 7s ease-in-out infinite alternate;
+}
+
+.wave-front,
+.wave-foam {
+  animation: waveDriftFront 5.5s ease-in-out infinite alternate;
+}
+
+.palm-left {
+  transform-origin: 65px 345px;
+  animation: palmSway 6s ease-in-out infinite alternate;
+}
+
+.palm-right {
+  transform-origin: 1370px 350px;
+  animation: palmSway 6.5s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes waveDriftBack {
+  0% { transform: translateX(-12px) translateY(0); }
+  100% { transform: translateX(12px) translateY(4px); }
+}
+
+@keyframes waveDriftFront {
+  0% { transform: translateX(10px) translateY(0); }
+  100% { transform: translateX(-10px) translateY(5px); }
+}
+
+@keyframes palmSway {
+  0% { transform: rotate(-1.5deg); }
+  100% { transform: rotate(2deg); }
 }
 
 /* ==================== LIGHTBOX MODAL ==================== */
@@ -510,7 +548,7 @@ h1, h2, h3 {
   position: fixed;
   inset: 0;
   z-index: 1000;
-  background-color: rgba(7, 8, 12, 0.92);
+  background-color: rgba(5, 10, 22, 0.92);
   backdrop-filter: blur(10px);
   display: flex;
   align-items: center;
@@ -535,13 +573,13 @@ h1, h2, h3 {
   max-height: 72vh;
   object-fit: contain;
   border-radius: var(--radius-md);
-  border: 1px solid var(--border-gold);
+  border: 1px solid var(--border-sand);
   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
 }
 
 .lightbox-caption {
   margin: 0.85rem 0 0;
-  color: var(--gold-light);
+  color: var(--sand-gold);
   font-size: 1rem;
   font-weight: 600;
   text-align: center;
@@ -552,9 +590,9 @@ h1, h2, h3 {
   width: 46px;
   height: 46px;
   border-radius: 50%;
-  background: rgba(20, 22, 30, 0.85);
-  color: var(--text-ivory);
-  border: 1px solid var(--border-gold);
+  background: rgba(9, 21, 41, 0.88);
+  color: var(--text-moon);
+  border: 1px solid var(--border-sand);
   font-size: 1.4rem;
   display: flex;
   align-items: center;
@@ -582,8 +620,23 @@ h1, h2, h3 {
 
 /* ==================== DESKTOP & TABLET BREAKPOINTS ==================== */
 @media (min-width: 820px) {
+  .crescent-moon {
+    width: 64px;
+    height: 64px;
+    top: 34px;
+    right: 48px;
+  }
+
   .container {
     padding: 3.25rem 2rem;
+  }
+
+  .page-wrapper {
+    padding-bottom: 14rem;
+  }
+
+  .beach-horizon {
+    height: 350px;
   }
 
   .hero {
@@ -614,11 +667,10 @@ h1, h2, h3 {
     padding: 2.5rem;
   }
 
-  .wishes-grid {
-    grid-template-columns: repeat(4, 1fr);
-    gap: 1rem;
-  }
-
+  /* 4-column balanced gallery:
+     Row 1: 2 wide (span 2 + span 2)
+     Row 2: 4 portraits (1 + 1 + 1 + 1)
+     Row 3: 1 full-width banner (span 4) */
   .bento-gallery {
     grid-template-columns: repeat(4, 1fr);
     gap: 1rem;
@@ -626,23 +678,20 @@ h1, h2, h3 {
 
   .bento-wide {
     grid-column: span 2;
-    aspect-ratio: auto;
-    min-height: 290px;
-  }
-
-  .bento-full {
-    grid-column: 1 / -1;
-    aspect-ratio: auto;
-    min-height: 320px;
+    aspect-ratio: 16 / 10;
   }
 
   .bento-item {
     aspect-ratio: 3 / 4;
   }
 
-  .bento-wide,
+  .bento-wide {
+    aspect-ratio: 16 / 10;
+  }
+
   .bento-full {
-    aspect-ratio: auto;
+    grid-column: 1 / -1;
+    aspect-ratio: 21 / 9;
   }
 }
 

@@ -1,8 +1,8 @@
 document.addEventListener('DOMContentLoaded', () => {
-  /* ==================== CONFETTI (GOLD & ROSE-GOLD PALETTE) ==================== */
+  /* ==================== CONFETTI (MOONLIGHT GOLD & SEAFOAM PALETTE) ==================== */
   const canvas = document.getElementById('confetti-canvas');
   const ctx = canvas.getContext('2d');
-  const palette = ['#E6B87D', '#F3D5A8', '#D9889B', '#F5F3EE', '#C7924F'];
+  const palette = ['#F3D299', '#7ED4D8', '#F6E3BA', '#E89E84', '#F4F7FA'];
 
   let particles = [];
   let animationFrameId = null;
@@ -83,9 +83,9 @@ document.addEventListener('DOMContentLoaded', () => {
   const moreConfettiBtn = document.getElementById('more-confetti-btn');
 
   const wishesMessages = [
-    '✨ ¡Deseo pedido! Que este año esté lleno de momentos increíbles, Eilin.',
-    '🥂 ¡Salud por ti y por nuestra amistad para siempre!',
-    '🎂 ¡Que todos tus sueños se sigan haciendo realidad!',
+    '✨ ¡Deseo pedido! Que este nuevo año te traiga calma, alegría y sueños cumplidos.',
+    '🌊 ¡Salud por ti, Eilin! Que nunca falten las risas ni los buenos momentos.',
+    '🌙 ¡Que sigas brillando siempre a tu manera!',
   ];
   let wishClickCount = 0;
 
@@ -97,14 +97,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
   moreConfettiBtn.addEventListener('click', () => {
     launchConfetti(105);
-  });
-
-  /* ==================== INTERACTIVE WISH TILES ==================== */
-  document.querySelectorAll('.wish-tile').forEach((tile) => {
-    tile.addEventListener('click', () => {
-      const isOpen = tile.classList.toggle('is-open');
-      tile.setAttribute('aria-expanded', String(isOpen));
-    });
   });
 
   /* ==================== LIGHTBOX FOR ALL INTEGRATED PHOTOS ==================== */

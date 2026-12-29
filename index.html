@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Feliz Cumpleaños, Eilin ✨</title>
-  <meta name="description" content="Una página especial de feliz cumpleaños para mi mejor amiga, Eilin." />
-  <meta name="theme-color" content="#0B0C10" />
+  <title>Feliz Cumpleaños, Eilin 🌙🌊</title>
+  <meta name="description" content="Una página especial de feliz cumpleaños para Eilin, bajo las estrellas y junto al mar." />
+  <meta name="theme-color" content="#050814" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -20,26 +20,35 @@
   <!-- Confetti Canvas -->
   <canvas id="confetti-canvas" aria-hidden="true"></canvas>
 
-  <!-- Ambient Glows -->
-  <div class="ambient-glow glow-top" aria-hidden="true"></div>
-  <div class="ambient-glow glow-mid" aria-hidden="true"></div>
+  <!-- Night Sky Stars & Crescent Moon Layer -->
+  <div class="night-sky" aria-hidden="true">
+    <div class="stars stars-sm"></div>
+    <div class="stars stars-md"></div>
+    <div class="moon-glow"></div>
+    <svg class="crescent-moon" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path
+        d="M52.5 14.5C38.5 14.5 27.5 25.5 27.5 39.5C27.5 53.5 38.5 64.5 52.5 64.5C56.2 64.5 59.7 63.7 62.9 62.2C56.7 69.1 47.7 73.5 37.7 73.5C19.1 73.5 4 58.4 4 39.8C4 21.2 19.1 6.1 37.7 6.1C47.7 6.1 56.7 10.5 62.9 17.4C59.7 15.5 56.2 14.5 52.5 14.5Z"
+        fill="#F6E3BA"
+      />
+    </svg>
+  </div>
 
   <main class="page-wrapper">
-    <!-- ==================== HERO (DARK EDITORIAL + INTEGRATED PHOTO) ==================== -->
+    <!-- ==================== HERO (NIGHT SKY + INTEGRATED PHOTO) ==================== -->
     <header class="hero container">
       <div class="hero-text">
-        <span class="badge-gold">Edición Especial · Hoy Celebramos a</span>
+        <span class="badge-ocean">🌙 Bajo las estrellas · Tu día especial</span>
         <h1 class="hero-title">
           Feliz Cumpleaños,<br />
           <span class="text-gradient">Eilin</span>
         </h1>
         <p class="hero-subtitle">
-          Un año más de vida para mi mejor amiga. Gracias por tu luz, tus risas
-          y cada momento inolvidable que hace que la vida contigo sea mejor.
+          Hoy el cielo y el mar celebran contigo. Un pequeño rincón hecho con todo
+          el cariño para recordar tu luz, tu sonrisa y los momentos que guardamos.
         </p>
 
         <div class="hero-actions">
-          <button type="button" id="celebrate-btn" class="btn btn-gold">
+          <button type="button" id="celebrate-btn" class="btn btn-sand">
             <span>✨ Pedir un deseo</span>
           </button>
           <a href="#galeria" class="btn btn-ghost">
@@ -58,7 +67,7 @@
           />
           <div class="photo-scrim"></div>
           <figcaption class="hero-photo-caption">
-            <span class="caption-tag">🎂 ¡Que nunca falte la chispa!</span>
+            <span class="caption-tag">🎂 ¡Que nunca falte tu chispa!</span>
           </figcaption>
         </figure>
       </div>
@@ -68,21 +77,22 @@
     <section class="container story-section" aria-labelledby="letter-heading">
       <div class="story-grid">
         <article class="letter-panel">
-          <span class="section-kicker">Para mi mejor amiga</span>
-          <h2 id="letter-heading" class="section-title">Un año más brillando</h2>
+          <span class="section-kicker">Para ti, Eilin</span>
+          <h2 id="letter-heading" class="section-title">Un nuevo capítulo</h2>
           <div class="letter-copy">
             <p>
-              Querida Eilin, hoy celebramos a una de las personas más auténticas,
-              fuertes y especiales de mi vida: <strong>tú</strong>.
+              Hoy no solo sumas un año más; sumas experiencias, sueños cumplidos y
+              razones para seguir brillando a tu manera. Tienes una forma única de
+              hacer que cualquier lugar se sienta más cálido y vivo cuando estás cerca.
             </p>
             <p>
-              Gracias por cada risa hasta quedarnos sin aire, por estar en las buenas
-              y en las difíciles, y por convertir cualquier día común en un recuerdo
-              que vale oro. Siempre voy a estar aquí para celebrar tus metas y
-              acompañarte en lo que venga.
+              Gracias por las risas inesperadas, por las charlas largas cuando el día
+              pesa y por ser exactamente quien eres, sin filtros. Que este nuevo año te
+              regale calma como la brisa del mar, metas alcanzadas y motivos de sobra
+              para sonreír.
             </p>
             <p class="letter-sign">
-              Que este nuevo año te traiga todo lo bonito que mereces. ¡Te quiero muchísimo! 🥂
+              Disfruta tu día al máximo. ¡Feliz cumpleaños, Eilin! 🌊✨
             </p>
           </div>
         </article>
@@ -111,58 +121,16 @@
       </div>
     </section>
 
-    <!-- ==================== WISHES STRIP ==================== -->
-    <section class="container wishes-section" aria-labelledby="wishes-heading">
-      <div class="section-head">
-        <span class="section-kicker">Mis deseos para ti</span>
-        <h2 id="wishes-heading" class="section-title">Toca cada tarjeta</h2>
-      </div>
-
-      <div class="wishes-grid">
-        <button type="button" class="wish-tile" aria-expanded="false">
-          <span class="wish-top">
-            <span class="wish-icon" aria-hidden="true">🌟</span>
-            <span class="wish-label">Aventuras</span>
-          </span>
-          <span class="wish-detail">Que nunca te falten viajes, planes espontáneos y noches inolvidables.</span>
-        </button>
-
-        <button type="button" class="wish-tile" aria-expanded="false">
-          <span class="wish-top">
-            <span class="wish-icon" aria-hidden="true">🥂</span>
-            <span class="wish-label">Éxitos</span>
-          </span>
-          <span class="wish-detail">Que cada meta que te propongas se cumpla con creces. ¡Eres imparable!</span>
-        </button>
-
-        <button type="button" class="wish-tile" aria-expanded="false">
-          <span class="wish-top">
-            <span class="wish-icon" aria-hidden="true">😂</span>
-            <span class="wish-label">Risas</span>
-          </span>
-          <span class="wish-detail">Que sigamos riéndonos de todo y por todo, como siempre.</span>
-        </button>
-
-        <button type="button" class="wish-tile" aria-expanded="false">
-          <span class="wish-top">
-            <span class="wish-icon" aria-hidden="true">🤍</span>
-            <span class="wish-label">Amistad</span>
-          </span>
-          <span class="wish-detail">Que nuestra amistad siga intacta año tras año, pase lo que pase.</span>
-        </button>
-      </div>
-    </section>
-
-    <!-- ==================== INTEGRATED BENTO GALLERY ==================== -->
+    <!-- ==================== BALANCED BENTO GALLERY ==================== -->
     <section id="galeria" class="container gallery-section" aria-labelledby="gallery-heading">
       <div class="section-head">
-        <span class="section-kicker">Galería</span>
-        <h2 id="gallery-heading" class="section-title">Nuestros Recuerdos</h2>
-        <p class="section-desc">Toca cualquier foto para abrirla en pantalla completa</p>
+        <span class="section-kicker">Recuerdos</span>
+        <h2 id="gallery-heading" class="section-title">Momentos que quedan</h2>
+        <p class="section-desc">Toca cualquier foto para verla en grande</p>
       </div>
 
       <div class="bento-gallery">
-        <!-- Wide / Group shot -->
+        <!-- Row 1: Two wide group photos -->
         <figure class="bento-item bento-wide photo-trigger" data-index="3">
           <img
             src="fotos/WhatsApp Image 2026-12-29 at 2.06.59 PM (3).jpeg"
@@ -170,11 +138,21 @@
             loading="lazy"
           />
           <div class="photo-scrim"></div>
-          <figcaption class="card-caption">Metas cumplidas juntos 🎓💙</figcaption>
+          <figcaption class="card-caption">Metas cumplidas juntos 🎓</figcaption>
         </figure>
 
-        <!-- Portrait -->
-        <figure class="bento-item photo-trigger" data-index="4">
+        <figure class="bento-item bento-wide photo-trigger" data-index="4">
+          <img
+            src="fotos/WhatsApp Image 2026-12-29 at 2.06.59 PM (1).jpeg"
+            alt="Grupo de amigos sonriendo con uniforme escolar"
+            loading="lazy"
+          />
+          <div class="photo-scrim"></div>
+          <figcaption class="card-caption">Los mejores días del cole ✌️</figcaption>
+        </figure>
+
+        <!-- Row 2: Four balanced portrait cards (2x2 on mobile, 4-up on desktop) -->
+        <figure class="bento-item photo-trigger" data-index="5">
           <img
             src="fotos/WhatsApp Image 2026-12-29 at 2.06.58 PM.jpeg"
             alt="Selfie de Eilin con lentes y actitud"
@@ -184,8 +162,7 @@
           <figcaption class="card-caption">Actitud al 100% 😎</figcaption>
         </figure>
 
-        <!-- Portrait -->
-        <figure class="bento-item photo-trigger" data-index="5">
+        <figure class="bento-item photo-trigger" data-index="6">
           <img
             src="fotos/WhatsApp Image 2026-12-29 at 2.06.58 PM (1).jpeg"
             alt="Selfie divertida de Eilin sacando la lengua"
@@ -195,18 +172,6 @@
           <figcaption class="card-caption">Tu vibra única 😜</figcaption>
         </figure>
 
-        <!-- Wide / Group school -->
-        <figure class="bento-item bento-wide photo-trigger" data-index="6">
-          <img
-            src="fotos/WhatsApp Image 2026-12-29 at 2.06.59 PM (1).jpeg"
-            alt="Grupo de amigos sonriendo con uniforme escolar"
-            loading="lazy"
-          />
-          <div class="photo-scrim"></div>
-          <figcaption class="card-caption">Los mejores momentos del cole ✌️</figcaption>
-        </figure>
-
-        <!-- Portrait -->
         <figure class="bento-item photo-trigger" data-index="7">
           <img
             src="fotos/WhatsApp Image 2026-12-29 at 2.06.58 PM (3).jpeg"
@@ -217,7 +182,6 @@
           <figcaption class="card-caption">Estrenando estilo 🤓</figcaption>
         </figure>
 
-        <!-- Portrait -->
         <figure class="bento-item photo-trigger" data-index="8">
           <img
             src="fotos/WhatsApp Image 2026-12-29 at 2.07.00 PM.jpeg"
@@ -228,7 +192,7 @@
           <figcaption class="card-caption">¡El mejor equipo! 🙌</figcaption>
         </figure>
 
-        <!-- Wide / Chill selfie -->
+        <!-- Row 3: Full-width closing memory -->
         <figure class="bento-item bento-full photo-trigger" data-index="9">
           <img
             src="fotos/WhatsApp Image 2026-12-29 at 2.06.58 PM (2).jpeg"
@@ -236,22 +200,116 @@
             loading="lazy"
           />
           <div class="photo-scrim"></div>
-          <figcaption class="card-caption">Momentos chill que valen oro 🤍</figcaption>
+          <figcaption class="card-caption">Momentos tranquilos que valen oro 🤍</figcaption>
         </figure>
       </div>
     </section>
 
-    <!-- ==================== FOOTER ==================== -->
+    <!-- ==================== FOOTER + MOONLIT BEACH SHORE ==================== -->
     <footer class="container footer-section">
       <div class="footer-box">
-        <h2 class="footer-title">¡Feliz vuelta al sol, Eilin! 🎂</h2>
-        <p class="footer-sub">Brindemos por muchos años más de amistad.</p>
-        <button type="button" id="more-confetti-btn" class="btn btn-gold">
+        <h2 class="footer-title">¡Feliz vuelta al sol, Eilin! 🌙🌊</h2>
+        <p class="footer-sub">Que la vida siempre te regale cielos estrellados y mares en calma.</p>
+        <button type="button" id="more-confetti-btn" class="btn btn-sand">
           🎉 Lanzar más confeti
         </button>
       </div>
     </footer>
   </main>
+
+  <!-- Detailed Moonlit Beach Shoreline at the bottom of the scroll -->
+  <div class="beach-horizon" aria-hidden="true">
+    <svg class="beach-svg" viewBox="0 0 1440 360" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="oceanDeep" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#0B2239" stop-opacity="0" />
+          <stop offset="35%" stop-color="#0F3554" stop-opacity="0.85" />
+          <stop offset="100%" stop-color="#145873" stop-opacity="1" />
+        </linearGradient>
+        <linearGradient id="sandMoon" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#9A8162" />
+          <stop offset="45%" stop-color="#766047" />
+          <stop offset="100%" stop-color="#4A3B2B" />
+        </linearGradient>
+        <radialGradient id="moonWaterReflection" cx="50%" cy="20%" r="50%">
+          <stop offset="0%" stop-color="#F6E3BA" stop-opacity="0.35" />
+          <stop offset="100%" stop-color="#F6E3BA" stop-opacity="0" />
+        </radialGradient>
+      </defs>
+
+      <!-- Ocean Base -->
+      <rect x="0" y="60" width="1440" height="220" fill="url(#oceanDeep)" />
+      <!-- Moonlit Shimmer on Water -->
+      <ellipse cx="720" cy="145" rx="220" ry="55" fill="url(#moonWaterReflection)" />
+
+      <!-- Animated Wave 1 (Back) -->
+      <path
+        class="wave-back"
+        d="M0,165 C240,140 480,190 720,165 C960,140 1200,190 1440,165 L1440,300 L0,300 Z"
+        fill="#16607A"
+        opacity="0.85"
+      />
+
+      <!-- Animated Wave 2 (Seafoam Shore) -->
+      <path
+        class="wave-front"
+        d="M0,205 C260,232 520,180 760,208 C1000,235 1240,185 1440,210 L1440,310 L0,310 Z"
+        fill="#24849B"
+      />
+      <path
+        class="wave-foam"
+        d="M0,205 C260,232 520,180 760,208 C1000,235 1240,185 1440,210"
+        stroke="#A4E4E8"
+        stroke-width="3"
+        stroke-opacity="0.55"
+        fill="none"
+      />
+
+      <!-- Sandy Beach -->
+      <path
+        d="M0,248 C320,226 680,266 1040,242 C1220,230 1350,238 1440,246 L1440,360 L0,360 Z"
+        fill="url(#sandMoon)"
+      />
+      <!-- Soft wet sand highlight -->
+      <path
+        d="M0,248 C320,226 680,266 1040,242 C1220,230 1350,238 1440,246"
+        stroke="#E8CFA8"
+        stroke-width="2.5"
+        stroke-opacity="0.45"
+        fill="none"
+      />
+
+      <!-- Beach Details: Seashell & Starfish -->
+      <g transform="translate(260, 295)" opacity="0.85">
+        <path d="M0,-10 L3,-3 L10,-3 L4,2 L6,9 L0,5 L-6,9 L-4,2 L-10,-3 L-3,-3 Z" fill="#E89E84" />
+      </g>
+      <g transform="translate(1150, 305)" opacity="0.85">
+        <path d="M-8,4 C-10,-4 -4,-9 0,-9 C4,-9 10,-4 8,4 Z" fill="#F3D299" />
+        <line x1="0" y1="-8" x2="0" y2="4" stroke="#766047" stroke-width="1.2" />
+        <line x1="-4" y1="-7" x2="-3" y2="4" stroke="#766047" stroke-width="1.2" />
+        <line x1="4" y1="-7" x2="3" y2="4" stroke="#766047" stroke-width="1.2" />
+      </g>
+
+      <!-- Left Silhouette Palm Tree -->
+      <g class="palm-left" transform="translate(65, 345)">
+        <path d="M0,0 Q-12,-95 28,-190" stroke="#08111E" stroke-width="12" stroke-linecap="round" fill="none" />
+        <path d="M28,-190 Q-25,-215 -58,-180 Q-15,-185 28,-190 Z" fill="#08111E" />
+        <path d="M28,-190 Q-10,-245 20,-265 Q18,-225 28,-190 Z" fill="#08111E" />
+        <path d="M28,-190 Q78,-230 105,-195 Q62,-195 28,-190 Z" fill="#08111E" />
+        <path d="M28,-190 Q80,-170 95,-138 Q55,-162 28,-190 Z" fill="#08111E" />
+        <path d="M28,-190 Q-20,-165 -35,-135 Q0,-160 28,-190 Z" fill="#08111E" />
+      </g>
+
+      <!-- Right Silhouette Palm Tree -->
+      <g class="palm-right" transform="translate(1370, 350)">
+        <path d="M0,0 Q15,-95 -26,-185" stroke="#08111E" stroke-width="12" stroke-linecap="round" fill="none" />
+        <path d="M-26,-185 Q25,-212 58,-178 Q15,-182 -26,-185 Z" fill="#08111E" />
+        <path d="M-26,-185 Q12,-240 -18,-260 Q-15,-222 -26,-185 Z" fill="#08111E" />
+        <path d="M-26,-185 Q-78,-225 -102,-190 Q-60,-190 -26,-185 Z" fill="#08111E" />
+        <path d="M-26,-185 Q-78,-165 -92,-132 Q-52,-158 -26,-185 Z" fill="#08111E" />
+      </g>
+    </svg>
+  </div>
 
   <!-- ==================== LIGHTBOX MODAL ==================== -->
   <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Visor de fotos" hidden>
