@@ -17,24 +17,15 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <!-- Photorealistic Night Beach Background -->
+  <div class="beach-bg" aria-hidden="true"></div>
+  <div class="beach-scrim" aria-hidden="true"></div>
+
   <!-- Confetti Canvas -->
   <canvas id="confetti-canvas" aria-hidden="true"></canvas>
 
-  <!-- Night Sky Stars & Crescent Moon Layer -->
-  <div class="night-sky" aria-hidden="true">
-    <div class="stars stars-sm"></div>
-    <div class="stars stars-md"></div>
-    <div class="moon-glow"></div>
-    <svg class="crescent-moon" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path
-        d="M52.5 14.5C38.5 14.5 27.5 25.5 27.5 39.5C27.5 53.5 38.5 64.5 52.5 64.5C56.2 64.5 59.7 63.7 62.9 62.2C56.7 69.1 47.7 73.5 37.7 73.5C19.1 73.5 4 58.4 4 39.8C4 21.2 19.1 6.1 37.7 6.1C47.7 6.1 56.7 10.5 62.9 17.4C59.7 15.5 56.2 14.5 52.5 14.5Z"
-        fill="#F6E3BA"
-      />
-    </svg>
-  </div>
-
   <main class="page-wrapper">
-    <!-- ==================== HERO (NIGHT SKY + INTEGRATED PHOTO) ==================== -->
+    <!-- ==================== HERO ==================== -->
     <header class="hero container">
       <div class="hero-text">
         <span class="badge-ocean">🌙 Bajo las estrellas · Tu día especial</span>
@@ -73,7 +64,7 @@
       </div>
     </header>
 
-    <!-- ==================== DEDICATORIA + FEATURED PORTRAITS ==================== -->
+    <!-- ==================== DEDICATORIA + FEATURED PORTRAIT ==================== -->
     <section class="container story-section" aria-labelledby="letter-heading">
       <div class="story-grid">
         <article class="letter-panel">
@@ -97,31 +88,19 @@
           </div>
         </article>
 
-        <div class="story-photos">
-          <figure class="integrated-card photo-trigger" data-index="1">
-            <img
-              src="fotos/WhatsApp Image 2026-12-29 at 2.06.59 PM (4).jpeg"
-              alt="Eilin con toga y birrete el día de la graduación"
-              loading="lazy"
-            />
-            <div class="photo-scrim"></div>
-            <figcaption class="card-caption">Orgullo total en la <span class="nowrap">graduación 🎓</span></figcaption>
-          </figure>
-
-          <figure class="integrated-card photo-trigger" data-index="2">
-            <img
-              src="fotos/WhatsApp Image 2026-12-29 at 2.06.59 PM.jpeg"
-              alt="Retrato de Eilin con sus rizos naturales"
-              loading="lazy"
-            />
-            <div class="photo-scrim"></div>
-            <figcaption class="card-caption">Siempre <span class="nowrap">radiante ✨</span></figcaption>
-          </figure>
-        </div>
+        <figure class="story-featured-photo photo-trigger" data-index="1">
+          <img
+            src="fotos/WhatsApp Image 2026-12-29 at 2.06.59 PM (4).jpeg"
+            alt="Eilin con toga y birrete el día de la graduación"
+            loading="lazy"
+          />
+          <div class="photo-scrim"></div>
+          <figcaption class="card-caption">Orgullo total en la <span class="nowrap">graduación 🎓</span></figcaption>
+        </figure>
       </div>
     </section>
 
-    <!-- ==================== BALANCED BENTO GALLERY ==================== -->
+    <!-- ==================== BALANCED BENTO GALLERY (6 PHOTOS) ==================== -->
     <section id="galeria" class="container gallery-section" aria-labelledby="gallery-heading">
       <div class="section-head">
         <span class="section-kicker">Recuerdos</span>
@@ -130,7 +109,18 @@
       </div>
 
       <div class="bento-gallery">
-        <!-- Row 1: Two landscape-friendly cards -->
+        <!-- Row 1: Two wide group shots -->
+        <figure class="bento-item bento-wide photo-trigger" data-index="2">
+          <img
+            src="fotos/WhatsApp Image 2026-12-29 at 2.06.59 PM (3).jpeg"
+            alt="Foto juntos con toga y birrete de graduación"
+            class="img-pos-grad"
+            loading="lazy"
+          />
+          <div class="photo-scrim"></div>
+          <figcaption class="card-caption">Metas cumplidas <span class="nowrap">juntos 🎓</span></figcaption>
+        </figure>
+
         <figure class="bento-item bento-wide photo-trigger" data-index="3">
           <img
             src="fotos/WhatsApp Image 2026-12-29 at 2.06.59 PM (1).jpeg"
@@ -141,7 +131,8 @@
           <figcaption class="card-caption">Los mejores días del <span class="nowrap">cole ✌️</span></figcaption>
         </figure>
 
-        <figure class="bento-item bento-wide photo-trigger" data-index="4">
+        <!-- Row 2: Four balanced portrait cards (2x2 on mobile, 4-up on desktop) -->
+        <figure class="bento-item photo-trigger" data-index="4">
           <img
             src="fotos/WhatsApp Image 2026-12-29 at 2.06.58 PM.jpeg"
             alt="Selfie de Eilin con lentes y actitud"
@@ -152,7 +143,6 @@
           <figcaption class="card-caption">Actitud al <span class="nowrap">100% 😎</span></figcaption>
         </figure>
 
-        <!-- Row 2: Four balanced portrait cards (2x2 on mobile, 4-up on desktop) -->
         <figure class="bento-item photo-trigger" data-index="5">
           <img
             src="fotos/WhatsApp Image 2026-12-29 at 2.06.58 PM (1).jpeg"
@@ -165,16 +155,6 @@
 
         <figure class="bento-item photo-trigger" data-index="6">
           <img
-            src="fotos/WhatsApp Image 2026-12-29 at 2.06.58 PM (3).jpeg"
-            alt="Eilin probándose lentes nuevos"
-            loading="lazy"
-          />
-          <div class="photo-scrim"></div>
-          <figcaption class="card-caption">Estrenando <span class="nowrap">estilo 🤓</span></figcaption>
-        </figure>
-
-        <figure class="bento-item photo-trigger" data-index="7">
-          <img
             src="fotos/WhatsApp Image 2026-12-29 at 2.07.00 PM.jpeg"
             alt="Foto grupal en círculo el día de graduación"
             loading="lazy"
@@ -183,7 +163,7 @@
           <figcaption class="card-caption">¡El mejor <span class="nowrap">equipo! 🙌</span></figcaption>
         </figure>
 
-        <figure class="bento-item photo-trigger" data-index="8">
+        <figure class="bento-item photo-trigger" data-index="7">
           <img
             src="fotos/WhatsApp Image 2026-12-29 at 2.06.58 PM (2).jpeg"
             alt="Selfie divertida descansando juntos"
@@ -193,22 +173,10 @@
           <div class="photo-scrim"></div>
           <figcaption class="card-caption">Momentos que valen <span class="nowrap">oro 🤍</span></figcaption>
         </figure>
-
-        <!-- Row 3: Full-width horizontal group graduation banner -->
-        <figure class="bento-item bento-full photo-trigger" data-index="9">
-          <img
-            src="fotos/WhatsApp Image 2026-12-29 at 2.06.59 PM (3).jpeg"
-            alt="Foto juntos con toga y birrete de graduación"
-            class="img-pos-grad"
-            loading="lazy"
-          />
-          <div class="photo-scrim"></div>
-          <figcaption class="card-caption">Metas cumplidas <span class="nowrap">juntos 🎓</span></figcaption>
-        </figure>
       </div>
     </section>
 
-    <!-- ==================== FOOTER + MOONLIT BEACH SHORE ==================== -->
+    <!-- ==================== FOOTER ==================== -->
     <footer class="container footer-section">
       <div class="footer-box">
         <h2 class="footer-title">¡Feliz vuelta al sol, <span class="nowrap">Eilin! 🌙🌊</span></h2>
@@ -219,105 +187,6 @@
       </div>
     </footer>
   </main>
-
-  <!-- Detailed Moonlit Beach Shoreline (Waves + Crisp Non-Squished Palms & Shells) -->
-  <div class="beach-horizon" aria-hidden="true">
-    <!-- Full-width waves & sandy shore -->
-    <svg class="beach-waves-svg" viewBox="0 0 1440 320" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <linearGradient id="oceanDeep" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#0B2239" stop-opacity="0" />
-          <stop offset="40%" stop-color="#0F3554" stop-opacity="0.85" />
-          <stop offset="100%" stop-color="#145873" stop-opacity="1" />
-        </linearGradient>
-        <linearGradient id="sandMoon" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#9A8162" />
-          <stop offset="45%" stop-color="#766047" />
-          <stop offset="100%" stop-color="#4A3B2B" />
-        </linearGradient>
-        <radialGradient id="moonWaterReflection" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stop-color="#F6E3BA" stop-opacity="0.34" />
-          <stop offset="65%" stop-color="#F6E3BA" stop-opacity="0.1" />
-          <stop offset="100%" stop-color="#F6E3BA" stop-opacity="0" />
-        </radialGradient>
-      </defs>
-
-      <!-- Ocean Base -->
-      <rect x="0" y="40" width="1440" height="220" fill="url(#oceanDeep)" />
-      <!-- Smooth Centered Moonlit Shimmer -->
-      <ellipse cx="720" cy="145" rx="260" ry="50" fill="url(#moonWaterReflection)" />
-
-      <!-- Animated Wave 1 (extended -40..1480 so no edge gaps) -->
-      <path
-        class="wave-back"
-        d="M-40,145 C220,120 480,170 720,145 C960,120 1220,170 1480,145 L1480,290 L-40,290 Z"
-        fill="#16607A"
-        opacity="0.85"
-      />
-
-      <!-- Animated Wave 2 (extended -40..1480) -->
-      <path
-        class="wave-front"
-        d="M-40,185 C240,212 520,160 760,188 C1000,215 1240,165 1480,190 L1480,300 L-40,300 Z"
-        fill="#24849B"
-      />
-      <path
-        class="wave-foam"
-        d="M-40,185 C240,212 520,160 760,188 C1000,215 1240,165 1480,190"
-        stroke="#A4E4E8"
-        stroke-width="3"
-        stroke-opacity="0.55"
-        fill="none"
-      />
-
-      <!-- Sandy Beach -->
-      <path
-        d="M-40,228 C320,206 680,246 1040,222 C1220,210 1360,218 1480,226 L1480,320 L-40,320 Z"
-        fill="url(#sandMoon)"
-      />
-      <path
-        d="M-40,228 C320,206 680,246 1040,222 C1220,210 1360,218 1480,226"
-        stroke="#E8CFA8"
-        stroke-width="2.5"
-        stroke-opacity="0.45"
-        fill="none"
-      />
-    </svg>
-
-    <!-- Crisp Non-Squished Left Palm & Starfish -->
-    <svg class="beach-prop beach-prop-left" viewBox="0 0 180 280" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <g class="palm-sway-left">
-        <path d="M36,280 Q24,180 62,84" stroke="#08111E" stroke-width="11" stroke-linecap="round" fill="none" />
-        <path d="M62,84 Q12,62 -16,96 Q24,90 62,84 Z" fill="#08111E" />
-        <path d="M62,84 Q28,32 56,14 Q54,50 62,84 Z" fill="#08111E" />
-        <path d="M62,84 Q112,46 138,80 Q96,80 62,84 Z" fill="#08111E" />
-        <path d="M62,84 Q114,102 128,134 Q88,110 62,84 Z" fill="#08111E" />
-        <path d="M62,84 Q16,108 2,136 Q36,112 62,84 Z" fill="#08111E" />
-      </g>
-      <!-- Starfish -->
-      <g transform="translate(116, 250)" opacity="0.9">
-        <path d="M0,-11 L3.2,-3.2 L11,-3.2 L4.5,2 L6.8,10 L0,5.2 L-6.8,10 L-4.5,2 L-11,-3.2 L-3.2,-3.2 Z" fill="#E89E84" />
-      </g>
-    </svg>
-
-    <!-- Crisp Non-Squished Right Palm & Seashell -->
-    <svg class="beach-prop beach-prop-right" viewBox="0 0 180 280" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <g class="palm-sway-right">
-        <path d="M144,280 Q156,180 118,88" stroke="#08111E" stroke-width="11" stroke-linecap="round" fill="none" />
-        <path d="M118,88 Q168,64 196,98 Q156,92 118,88 Z" fill="#08111E" />
-        <path d="M118,88 Q152,34 124,16 Q126,52 118,88 Z" fill="#08111E" />
-        <path d="M118,88 Q68,50 42,84 Q84,84 118,88 Z" fill="#08111E" />
-        <path d="M118,88 Q66,106 52,138 Q92,114 118,88 Z" fill="#08111E" />
-      </g>
-      <!-- Seashell -->
-      <g transform="translate(64, 254)" opacity="0.9">
-        <path d="M-10,5 C-12,-5 -5,-11 0,-11 C5,-11 12,-5 10,5 Z" fill="#F3D299" />
-        <line x1="0" y1="-10" x2="0" y2="5" stroke="#766047" stroke-width="1.4" />
-        <line x1="-5" y1="-8" x2="-3.5" y2="5" stroke="#766047" stroke-width="1.4" />
-        <line x1="5" y1="-8" x2="3.5" y2="5" stroke="#766047" stroke-width="1.4" />
-      </g>
-    </svg>
-  </div>
 
   <!-- ==================== LIGHTBOX MODAL ==================== -->
   <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Visor de fotos" hidden>
