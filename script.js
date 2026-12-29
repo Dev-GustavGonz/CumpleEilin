@@ -1,22 +1,72 @@
 document.addEventListener('DOMContentLoaded', () => {
-  /* ==================== SCROLL-SYNCED NIGHT-TO-DAY BACKGROUND ==================== */
-  /* Curva suavizada (x^2.2) para que la noche predomine en la parte superior */
-  const scrimEl = document.querySelector('.beach-scrim');
-  function updateBgScroll() {
+  /* ==================== FOREST MORNING SCROLL-PARALLAX ENGINE ==================== */
+  const skyMorning = document.getElementById('scene-sky-morning');
+  const starsLayer = document.getElementById('scene-stars');
+  const sunWrap = document.getElementById('scene-sun-wrap');
+  const layerFar = document.getElementById('layer-far');
+  const layerMidFar = document.getElementById('layer-mid-far');
+  const layerMid = document.getElementById('layer-mid');
+  const layerNear = document.getElementById('layer-near');
+  const scrimEl = document.getElementById('scene-scrim');
+
+  let ticking = false;
+
+  function updateParallax() {
+    ticking = false;
     const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
     const raw = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
-    const easedPct = Math.pow(raw, 2.2) * 100;
-    document.documentElement.style.setProperty('--bg-scroll-y', `${easedPct.toFixed(2)}%`);
 
+    // Curva suavizada para que la noche predomine arriba y el amanecer florezca al bajar
+    const morningProgress = Math.pow(raw, 1.35);
+
+    // 1. Cielo: noche -> amanecer menta/crema
+    if (skyMorning) skyMorning.style.opacity = morningProgress.toFixed(3);
+    if (starsLayer) starsLayer.style.opacity = Math.max(0, 1 - raw * 1.65).toFixed(3);
+
+    // 2. Sol naciente: sube detrás de las montañas centrales y expande su halo
+    if (sunWrap) {
+      const sunY = 140 - morningProgress * 265; // sube desde +140px hasta -125px
+      const sunScale = 0.72 + morningProgress * 0.48;
+      sunWrap.style.transform = `translate(-50%, ${sunY.toFixed(1)}px) scale(${sunScale.toFixed(3)})`;
+      sunWrap.style.opacity = Math.min(1, Math.max(0, (raw - 0.12) * 1.45)).toFixed(3);
+    }
+
+    // 3. Capas de montañas y bosques tropicales (paralaje vertical estilo Forest Morning):
+    // Arriba (raw=0) las laderas frontales están elevadas cerrando el valle; al bajar descienden revelando el paisaje
+    if (layerNear) {
+      const yNear = -105 + raw * 155;
+      layerNear.style.transform = `translateY(${yNear.toFixed(1)}px)`;
+    }
+    if (layerMid) {
+      const yMid = -65 + raw * 105;
+      layerMid.style.transform = `translateY(${yMid.toFixed(1)}px)`;
+    }
+    if (layerMidFar) {
+      const yMidFar = -35 + raw * 65;
+      layerMidFar.style.transform = `translateY(${yMidFar.toFixed(1)}px)`;
+    }
+    if (layerFar) {
+      const yFar = -15 + raw * 35;
+      layerFar.style.transform = `translateY(${yFar.toFixed(1)}px)`;
+    }
+
+    // 4. Velo nocturno: más oscuro arriba, más luminoso al amanecer
     if (scrimEl) {
-      // Noche profunda predominante arriba, aclarándose al llegar a la galería/playa
-      const darkness = Math.max(0.18, 0.92 - Math.pow(raw, 1.4) * 0.74);
-      scrimEl.style.opacity = darkness.toFixed(2);
+      const scrimOpacity = Math.max(0.24, 0.85 - morningProgress * 0.58);
+      scrimEl.style.opacity = scrimOpacity.toFixed(3);
     }
   }
-  updateBgScroll();
-  window.addEventListener('scroll', updateBgScroll, { passive: true });
-  window.addEventListener('resize', updateBgScroll);
+
+  function requestParallax() {
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(updateParallax);
+    }
+  }
+
+  updateParallax();
+  window.addEventListener('scroll', requestParallax, { passive: true });
+  window.addEventListener('resize', requestParallax);
 
   /* ==================== SECTION REVEAL ANIMATION ON SCROLL ==================== */
   const fullSections = Array.from(document.querySelectorAll('.section-full'));
@@ -89,9 +139,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   };
 
-  /* ==================== MUSIC BUTTON STATE ==================== */
-  // La música inicia desde el botón flotante #music-toggle-btn
-
   musicBtn.addEventListener('click', () => {
     if (!ytPlayer || typeof ytPlayer.playVideo !== 'function') {
       pendingPlay = true;
@@ -105,10 +152,10 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  /* ==================== CONFETTI (MOONLIGHT GOLD & SEAFOAM PALETTE) ==================== */
+  /* ==================== CONFETTI (MORNING CREAM, GOLD & MINT) ==================== */
   const canvas = document.getElementById('confetti-canvas');
   const ctx = canvas.getContext('2d');
-  const palette = ['#F3D299', '#7ED4D8', '#F6E3BA', '#E89E84', '#F4F7FA'];
+  const palette = ['#F3D9A4', '#E8F2D3', '#96C2AC', '#6FA89B', '#FFFFFF'];
 
   let particles = [];
   let animationFrameId = null;
@@ -120,7 +167,7 @@ document.addEventListener('DOMContentLoaded', () => {
   resizeCanvas();
   window.addEventListener('resize', resizeCanvas);
 
-  function launchConfetti(count = 90) {
+  function launchConfetti(count = 70) {
     for (let i = 0; i < count; i++) {
       particles.push({
         x: Math.random() * canvas.width,
@@ -180,10 +227,8 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    setTimeout(() => launchConfetti(55), 350);
+    setTimeout(() => launchConfetti(50), 350);
   }
-
-  /* ==================== CONFETTI ON HERO PHOTO CLICK ==================== */
 
   /* ==================== LIGHTBOX FOR ALL INTEGRATED PHOTOS ==================== */
   const photoTriggers = Array.from(document.querySelectorAll('.photo-trigger'));

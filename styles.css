@@ -1,25 +1,31 @@
 /* ==========================================================================
-   FONDO REALISTA PLAYA NOCTURNA + CRISTAL NOCTURNO
+   FOREST MORNING PARALLAX (Noche profunda -> Amanecer menta/dorado)
+   + MARCOS DE CRISTAL EDITORIALES & GALERÍA EQUILIBRADA
    ========================================================================== */
 
 :root {
-  --sky-space: #050814;
-  --seafoam: #7ED4D8;
-  --sand-gold: #F3D299;
-  --sand-warm: #E8CFA8;
+  --night-deep: #06101B;
+  --night-teal: #0C2530;
+  --morning-teal: #3B867B;
+  --morning-sage: #96C2AC;
+  --morning-cream: #E8F2D3;
+  --sand-gold: #F3D9A4;
 
-  --surface-glass: rgba(6, 14, 28, 0.66);
-  --surface-glass-strong: rgba(6, 14, 28, 0.78);
-  --border-mist: rgba(126, 212, 216, 0.25);
-  --border-sand: rgba(243, 210, 153, 0.38);
+  --frame-bg: rgba(8, 22, 28, 0.56);
+  --frame-border: rgba(232, 242, 211, 0.24);
+  --frame-highlight: rgba(255, 255, 255, 0.14);
 
-  --text-moon: #F4F7FA;
-  --text-mist: #C8D7E6;
+  --surface-glass: rgba(7, 20, 28, 0.68);
+  --border-mist: rgba(150, 194, 172, 0.28);
+
+  --text-light: #F5F9F7;
+  --text-mist: #C8DDD5;
 
   --font-display: 'Playfair Display', Georgia, serif;
   --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
 
-  --radius-lg: 22px;
+  --radius-xl: 26px;
+  --radius-lg: 20px;
   --radius-md: 16px;
   --radius-pill: 999px;
 }
@@ -38,12 +44,12 @@ html {
 
 body {
   margin: 0;
-  color: var(--text-moon);
+  color: var(--text-light);
   font-family: var(--font-body);
   line-height: 1.6;
   overflow-x: hidden;
   position: relative;
-  background-color: var(--sky-space);
+  background-color: var(--night-deep);
   min-height: 100vh;
 }
 
@@ -51,35 +57,121 @@ body {
   white-space: nowrap;
 }
 
-/* ==================== PHOTOREALISTIC NIGHT BEACH BACKGROUND ==================== */
-.beach-bg {
+/* ==================== FOREST MORNING SCROLL-PARALLAX SCENE ==================== */
+.parallax-scene {
   position: fixed;
   inset: 0;
   z-index: 0;
-  background-color: var(--sky-space);
-  background-image: url('fondo-playa.jpg');
-  background-size: cover;
-  background-position: right var(--bg-scroll-y, 0%);
-  background-repeat: no-repeat;
+  overflow: hidden;
   pointer-events: none;
-  will-change: background-position;
 }
 
-.beach-scrim {
-  position: fixed;
+.scene-sky-night {
+  position: absolute;
   inset: 0;
-  z-index: 1;
+  background: linear-gradient(180deg, #050C16 0%, #0A1E2B 55%, #113540 100%);
+}
+
+.scene-sky-morning {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #2D756D 0%, #7BB4A2 48%, #E6F0CE 100%);
+  opacity: 0;
+  will-change: opacity;
+}
+
+.scene-stars {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(1.2px 1.2px at 14% 18%, rgba(255, 255, 255, 0.9), transparent),
+    radial-gradient(1.5px 1.5px at 38% 12%, rgba(243, 217, 164, 0.85), transparent),
+    radial-gradient(1.2px 1.2px at 66% 24%, rgba(255, 255, 255, 0.8), transparent),
+    radial-gradient(1.6px 1.6px at 85% 15%, rgba(232, 242, 211, 0.9), transparent),
+    radial-gradient(1px 1px at 24% 42%, rgba(255, 255, 255, 0.65), transparent),
+    radial-gradient(1.2px 1.2px at 78% 40%, rgba(243, 217, 164, 0.7), transparent);
+  background-size: 320px 320px;
+  animation: starTwinkle 5s ease-in-out infinite alternate;
+  will-change: opacity;
+}
+
+@keyframes starTwinkle {
+  0% { opacity: 0.5; }
+  100% { opacity: 0.95; }
+}
+
+.scene-sun-wrap {
+  position: absolute;
+  left: 50%;
+  bottom: 12%;
+  transform: translate(-50%, 140px);
+  width: 340px;
+  height: 340px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.scene-sun-halo {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 245, 0.9) 0%,
+    rgba(232, 242, 211, 0.55) 28%,
+    rgba(150, 194, 172, 0.18) 58%,
+    transparent 74%
+  );
+}
+
+.scene-sun-core {
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  box-shadow: 0 0 42px 12px rgba(255, 253, 232, 0.85);
+}
+
+.parallax-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.layer-far,
+.layer-mid-far,
+.layer-mid,
+.layer-near {
+  will-change: transform;
+}
+
+.scene-scrim {
+  position: absolute;
+  inset: 0;
   background: linear-gradient(
     180deg,
-    rgba(2, 5, 14, 0.84) 0%,
-    rgba(3, 7, 20, 0.68) 45%,
-    rgba(5, 10, 24, 0.22) 100%
+    rgba(4, 10, 18, 0.65) 0%,
+    rgba(6, 16, 24, 0.35) 55%,
+    rgba(6, 18, 24, 0.25) 100%
   );
-  pointer-events: none;
-  transition: opacity 0.3s ease;
+  will-change: opacity;
 }
 
-/* ==================== FLOATING MUSIC PLAYER ==================== */
+/* ==================== CONFETTI & FLOATING MUSIC ==================== */
+#confetti-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 999;
+}
+
 .music-player-bar {
   position: fixed;
   bottom: 1rem;
@@ -91,24 +183,24 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 0.55rem;
-  padding: 0.65rem 1.1rem;
+  padding: 0.65rem 1.15rem;
   min-height: 44px;
   border-radius: var(--radius-pill);
-  border: 1px solid var(--border-sand);
-  background: rgba(6, 14, 28, 0.84);
-  backdrop-filter: blur(12px);
+  border: 1px solid rgba(243, 217, 164, 0.45);
+  background: rgba(6, 18, 24, 0.82);
+  backdrop-filter: blur(14px);
   color: var(--sand-gold);
   font-family: var(--font-body);
   font-size: 0.86rem;
   font-weight: 600;
   cursor: pointer;
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.42);
   transition: transform 0.18s ease, background-color 0.18s ease;
 }
 
 .music-btn:hover {
   transform: translateY(-2px);
-  background: rgba(10, 22, 42, 0.92);
+  background: rgba(12, 34, 42, 0.92);
 }
 
 .music-bars {
@@ -129,13 +221,8 @@ body {
   animation: soundBar 0.8s ease-in-out infinite alternate;
 }
 
-.music-bars span:nth-child(2) {
-  animation-delay: 0.2s;
-}
-
-.music-bars span:nth-child(3) {
-  animation-delay: 0.4s;
-}
+.music-bars span:nth-child(2) { animation-delay: 0.2s; }
+.music-bars span:nth-child(3) { animation-delay: 0.4s; }
 
 @keyframes soundBar {
   0% { height: 4px; }
@@ -153,16 +240,7 @@ body {
   right: 0;
 }
 
-#confetti-canvas {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  z-index: 999;
-}
-
-/* ==================== LAYOUT ==================== */
+/* ==================== LAYOUT & SCROLL SNAP ==================== */
 .page-wrapper {
   position: relative;
   z-index: 2;
@@ -177,7 +255,6 @@ body {
   scroll-snap-stop: always;
 }
 
-/* Smooth section entrance animation on scroll */
 .section-full > * {
   transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -196,7 +273,7 @@ body {
   width: 100%;
   max-width: 1120px;
   margin: 0 auto;
-  padding: 2.5rem 1.15rem;
+  padding: 2.75rem 1.15rem;
 }
 
 h1, h2, h3 {
@@ -211,19 +288,19 @@ h1, h2, h3 {
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--seafoam);
+  color: var(--morning-cream);
   margin-bottom: 0.45rem;
 }
 
 .section-title {
-  font-size: clamp(1.8rem, 5vw, 2.55rem);
-  color: var(--text-moon);
+  font-size: clamp(1.85rem, 5vw, 2.6rem);
+  color: var(--text-light);
 }
 
 .section-head {
   text-align: center;
-  margin-bottom: 1.75rem;
-  text-shadow: 0 2px 14px rgba(5, 10, 24, 0.78);
+  margin-bottom: 2rem;
+  text-shadow: 0 2px 16px rgba(4, 12, 18, 0.75);
 }
 
 .section-desc {
@@ -232,149 +309,50 @@ h1, h2, h3 {
   font-size: 0.95rem;
 }
 
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  min-height: 48px;
-  padding: 0.75rem 1.6rem;
-  border-radius: var(--radius-pill);
-  font-family: var(--font-body);
-  font-size: 0.96rem;
-  font-weight: 600;
-  text-decoration: none;
-  cursor: pointer;
-  border: 1px solid transparent;
-  transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
-  user-select: none;
-}
-
-.btn:active {
-  transform: scale(0.97);
-}
-
-.btn-sand {
-  background: linear-gradient(135deg, var(--sand-gold) 0%, var(--sand-warm) 100%);
-  color: #07101F;
-  box-shadow: 0 8px 24px rgba(243, 210, 153, 0.28);
-}
-
-.btn-sand:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 12px 28px rgba(243, 210, 153, 0.4);
-}
-
-.btn-ghost {
-  background-color: rgba(6, 14, 28, 0.55);
-  color: var(--text-moon);
-  border-color: var(--border-mist);
-  backdrop-filter: blur(10px);
-}
-
-.btn-ghost:hover {
-  background-color: rgba(126, 212, 216, 0.18);
-  transform: translateY(-2px);
-}
-
-/* ==================== HERO ==================== */
-.hero {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 1.75rem;
-  align-items: center;
-  align-content: center;
-  padding-top: 2.5rem;
-  padding-bottom: 2.5rem;
-}
-
-.hero-text {
-  text-align: center;
-}
-
-.badge-ocean {
-  display: inline-block;
-  padding: 0.35rem 0.95rem;
-  border-radius: var(--radius-pill);
-  border: 1px solid var(--border-mist);
-  background: rgba(6, 14, 28, 0.6);
-  color: var(--seafoam);
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
-  margin-bottom: 1rem;
-  backdrop-filter: blur(8px);
-}
-
-.hero-title {
-  font-size: clamp(2.4rem, 9vw, 4.1rem);
-  font-weight: 700;
-  margin-bottom: 1rem;
-  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.55);
-}
-
-.text-gradient {
-  background: linear-gradient(135deg, var(--sand-gold) 0%, #FFE8C2 45%, var(--seafoam) 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  font-style: italic;
-}
-
-.hero-subtitle {
-  margin: 0 auto 1.5rem;
-  max-width: 46ch;
-  color: var(--text-mist);
-  font-size: clamp(0.98rem, 2.8vw, 1.1rem);
-  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
-}
-
-.hero-actions {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.85rem;
-}
-
-.wish-feedback {
-  min-height: 1.5rem;
-  margin: 0.9rem 0 0;
-  color: var(--sand-gold);
-  font-size: 0.95rem;
-  font-weight: 600;
-  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.7);
-}
-
-/* Integrated Hero Photo */
-.hero-media {
-  width: 100%;
-  max-width: 410px;
-  margin: 0 auto;
-}
-
-.hero-photo-frame {
-  position: relative;
+/* ==================== UPGRADED EDITORIAL GLASS PHOTO FRAMES ==================== */
+.photo-frame {
   margin: 0;
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  border: 1px solid var(--border-sand);
-  aspect-ratio: 4 / 5;
-  background-color: var(--sky-space);
-  box-shadow: 0 24px 60px rgba(3, 8, 20, 0.75);
+  padding: 8px;
+  border-radius: var(--radius-xl);
+  background: var(--frame-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--frame-border);
+  box-shadow:
+    0 22px 48px rgba(3, 12, 18, 0.48),
+    inset 0 1px 0 var(--frame-highlight);
   cursor: pointer;
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.32s ease, box-shadow 0.32s ease;
 }
 
-.hero-photo-frame img {
+.photo-frame:hover {
+  transform: translateY(-5px);
+  border-color: rgba(243, 217, 164, 0.55);
+  box-shadow:
+    0 28px 56px rgba(3, 12, 18, 0.6),
+    0 0 28px rgba(232, 242, 211, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.24);
+}
+
+.photo-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: calc(var(--radius-xl) - 7px);
+  overflow: hidden;
+  background-color: var(--night-deep);
+}
+
+.photo-inner img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
-  transition: transform 0.45s ease;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.hero-photo-frame:hover img {
-  transform: scale(1.03);
+.photo-frame:hover .photo-inner img {
+  transform: scale(1.04);
 }
 
 .photo-scrim {
@@ -382,49 +360,103 @@ h1, h2, h3 {
   inset: 0;
   background: linear-gradient(
     to top,
-    rgba(5, 12, 26, 0.88) 0%,
-    rgba(5, 12, 26, 0.2) 38%,
-    rgba(5, 12, 26, 0) 68%
+    rgba(5, 16, 22, 0.72) 0%,
+    rgba(5, 16, 22, 0.14) 36%,
+    rgba(5, 16, 22, 0) 65%
   );
   pointer-events: none;
 }
 
-.hero-photo-caption {
+.photo-pill-caption {
   position: absolute;
-  bottom: 1rem;
-  left: 1rem;
-  right: 1rem;
-  display: flex;
-}
-
-.caption-tag {
-  background: rgba(5, 12, 26, 0.72);
-  backdrop-filter: blur(8px);
-  border: 1px solid var(--border-sand);
-  color: var(--sand-gold);
-  padding: 0.4rem 0.9rem;
+  bottom: 0.75rem;
+  left: 0.75rem;
+  right: 0.75rem;
+  width: fit-content;
+  max-width: calc(100% - 1.5rem);
+  padding: 0.38rem 0.85rem;
   border-radius: var(--radius-pill);
-  font-size: 0.88rem;
+  background: rgba(6, 18, 24, 0.68);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(232, 242, 211, 0.24);
+  color: var(--text-light);
+  font-size: 0.84rem;
   font-weight: 600;
+  line-height: 1.25;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
 }
 
-/* ==================== LETTER + FEATURED PORTRAIT ==================== */
+.img-pos-top { object-position: center 22%; }
+.img-pos-low { object-position: center 75%; }
+.img-pos-grad { object-position: center 30%; }
+
+/* ==================== HERO ==================== */
+.hero {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  align-items: center;
+  align-content: center;
+}
+
+.hero-text {
+  text-align: center;
+}
+
+.hero-title {
+  font-size: clamp(2.5rem, 9vw, 4.2rem);
+  font-weight: 700;
+  margin-bottom: 1rem;
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.55);
+}
+
+.text-gradient {
+  background: linear-gradient(135deg, var(--sand-gold) 0%, var(--morning-cream) 52%, var(--morning-sage) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-style: italic;
+}
+
+.hero-subtitle {
+  margin: 0 auto;
+  max-width: 46ch;
+  color: var(--text-mist);
+  font-size: clamp(1rem, 2.8vw, 1.12rem);
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.6);
+}
+
+.hero-media {
+  width: 100%;
+  max-width: 410px;
+  margin: 0 auto;
+}
+
+.hero-photo-frame .photo-inner {
+  aspect-ratio: 4 / 5;
+}
+
+/* ==================== DEDICATORIA + FEATURED PORTRAIT ==================== */
 .story-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 1.25rem;
+  gap: 1.5rem;
 }
 
 .letter-panel {
   background: var(--surface-glass);
-  backdrop-filter: blur(14px);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
   border: 1px solid var(--border-mist);
-  border-radius: var(--radius-lg);
-  padding: 1.85rem 1.45rem;
+  border-radius: var(--radius-xl);
+  padding: 2rem 1.5rem;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  box-shadow: 0 18px 45px rgba(4, 10, 24, 0.5);
+  box-shadow:
+    0 22px 48px rgba(3, 12, 18, 0.45),
+    inset 0 1px 0 var(--frame-highlight);
 }
 
 .letter-copy {
@@ -446,101 +478,44 @@ h1, h2, h3 {
   font-weight: 600;
 }
 
-.story-featured-photo {
-  position: relative;
-  margin: 0;
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  border: 1px solid var(--border-sand);
+.story-featured-photo .photo-inner {
   aspect-ratio: 4 / 5;
-  background-color: var(--sky-space);
-  cursor: pointer;
-  box-shadow: 0 18px 45px rgba(4, 10, 24, 0.55);
 }
 
-.story-featured-photo img,
-.bento-item img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-  transition: transform 0.4s ease;
+/* ==================== BALANCED 2-ROW EDITORIAL GALLERY ==================== */
+.gallery-section {
+  gap: 1.1rem;
 }
 
-.img-pos-top {
-  object-position: center 22%;
-}
-
-.img-pos-low {
-  object-position: center 75%;
-}
-
-.img-pos-grad {
-  object-position: center 32%;
-}
-
-.story-featured-photo:hover img,
-.bento-item:hover img {
-  transform: scale(1.04);
-}
-
-.card-caption {
-  position: absolute;
-  bottom: 0.85rem;
-  left: 0.9rem;
-  right: 0.9rem;
-  color: var(--text-moon);
-  font-size: 0.9rem;
-  font-weight: 600;
-  line-height: 1.25;
-  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
-}
-
-/* ==================== BALANCED BENTO GALLERY (6 PHOTOS) ==================== */
-.bento-gallery {
+.gallery-row {
   display: grid;
+  gap: 1rem;
+}
+
+/* Mobile: 3 landscape photos stack cleanly full-width (4:3) so group faces are clear */
+.gallery-row-landscape {
+  grid-template-columns: 1fr;
+}
+
+/* Mobile: 3 portrait photos -> 2-up top + 1 centered/full below? Or clean 1-col / 2-col */
+.gallery-row-portrait {
   grid-template-columns: repeat(2, 1fr);
-  gap: 0.85rem;
 }
 
-.bento-item {
-  position: relative;
-  margin: 0;
-  border-radius: var(--radius-md);
-  overflow: hidden;
-  border: 1px solid var(--border-mist);
-  background-color: var(--sky-space);
-  aspect-ratio: 3 / 4;
-  cursor: pointer;
-  box-shadow: 0 14px 32px rgba(4, 12, 24, 0.5);
-}
-
-.bento-wide {
+.gallery-row-portrait .gallery-card:last-child {
   grid-column: span 2;
+}
+
+.card-landscape .photo-inner {
   aspect-ratio: 4 / 3;
 }
 
-/* ==================== FOOTER ==================== */
-.footer-box {
-  background: var(--surface-glass-strong);
-  backdrop-filter: blur(14px);
-  border: 1px solid var(--border-sand);
-  border-radius: var(--radius-lg);
-  padding: 2.25rem 1.25rem;
-  text-align: center;
-  box-shadow: 0 18px 45px rgba(4, 12, 24, 0.55);
+.card-portrait .photo-inner {
+  aspect-ratio: 4 / 5;
 }
 
-.footer-title {
-  font-size: clamp(1.5rem, 4.5vw, 2.2rem);
-  color: var(--sand-gold);
-  margin-bottom: 0.45rem;
-}
-
-.footer-sub {
-  margin: 0 0 1.25rem;
-  color: var(--text-mist);
-  font-size: 0.96rem;
+.gallery-row-portrait .gallery-card:last-child .photo-inner {
+  aspect-ratio: 4 / 3;
 }
 
 /* ==================== LIGHTBOX MODAL ==================== */
@@ -548,8 +523,8 @@ h1, h2, h3 {
   position: fixed;
   inset: 0;
   z-index: 1000;
-  background-color: rgba(5, 10, 22, 0.92);
-  backdrop-filter: blur(10px);
+  background-color: rgba(4, 12, 18, 0.92);
+  backdrop-filter: blur(12px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -572,9 +547,9 @@ h1, h2, h3 {
   max-width: 100%;
   max-height: 72vh;
   object-fit: contain;
-  border-radius: var(--radius-md);
-  border: 1px solid var(--border-sand);
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(243, 217, 164, 0.4);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
 }
 
 .lightbox-caption {
@@ -590,9 +565,9 @@ h1, h2, h3 {
   width: 46px;
   height: 46px;
   border-radius: 50%;
-  background: rgba(9, 21, 41, 0.88);
-  color: var(--text-moon);
-  border: 1px solid var(--border-sand);
+  background: rgba(6, 18, 24, 0.88);
+  color: var(--text-light);
+  border: 1px solid rgba(243, 217, 164, 0.45);
   font-size: 1.4rem;
   display: flex;
   align-items: center;
@@ -620,18 +595,13 @@ h1, h2, h3 {
 
 /* ==================== DESKTOP & TABLET BREAKPOINTS ==================== */
 @media (min-width: 820px) {
-  .beach-bg {
-    background-position: center var(--bg-scroll-y, 0%);
-  }
-
   .container {
-    padding: 3.25rem 2rem;
+    padding: 3.5rem 2rem;
   }
 
   .hero {
     grid-template-columns: 1.1fr 0.9fr;
     gap: 3rem;
-    padding-top: 3rem;
   }
 
   .hero-text {
@@ -642,13 +612,9 @@ h1, h2, h3 {
     margin-left: 0;
   }
 
-  .hero-actions {
-    justify-content: flex-start;
-  }
-
   .story-grid {
     grid-template-columns: 1.2fr 0.8fr;
-    gap: 2rem;
+    gap: 2.25rem;
     align-items: stretch;
   }
 
@@ -656,26 +622,26 @@ h1, h2, h3 {
     padding: 2.75rem;
   }
 
-  .story-featured-photo {
+  .story-featured-photo .photo-inner {
     aspect-ratio: auto;
-    min-height: 420px;
+    min-height: 430px;
   }
 
-  /* 4-column balanced gallery:
-     Row 1: 2 wide (span 2 + span 2)
-     Row 2: 4 portraits (1 + 1 + 1 + 1) */
-  .bento-gallery {
-    grid-template-columns: repeat(4, 1fr);
-    gap: 1rem;
+  /* Desktop: Clean symmetrical 3-column rows!
+     Row 1: 3 horizontal 4:3 cards
+     Row 2: 3 vertical 4:5 cards */
+  .gallery-row-landscape,
+  .gallery-row-portrait {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
   }
 
-  .bento-item {
-    aspect-ratio: 3 / 4;
+  .gallery-row-portrait .gallery-card:last-child {
+    grid-column: auto;
   }
 
-  .bento-wide {
-    grid-column: span 2;
-    aspect-ratio: 16 / 10;
+  .gallery-row-portrait .gallery-card:last-child .photo-inner {
+    aspect-ratio: 4 / 5;
   }
 }
 
