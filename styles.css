@@ -1,10 +1,5 @@
 /* ==========================================================================
    PALETA NOCHE ESTRELLADA → PLAYA A LA LUZ DE LA LUNA
-   - Cielo nocturno (arriba): Azul espacial (#050814 -> #091529)
-   - Transición océano: Azul profundo (#0E2A47 -> #145873 -> #24849B)
-   - Acentos playa nocturna: Arena cálida / Oro lunar (#F3D299) & Turquesa espuma (#7ED4D8)
-   - Superficies: Cristal nocturno translúcido (rgba(10, 22, 42, 0.65))
-   - Texto: Blanco luz de luna (#F4F7FA) y Bruma marina (#A9C0D3)
    ========================================================================== */
 
 :root {
@@ -17,10 +12,10 @@
   --sand-warm: #E8CFA8;
   --coral-shell: #E89E84;
 
-  --surface-glass: rgba(9, 21, 41, 0.68);
-  --surface-glass-strong: rgba(11, 26, 50, 0.82);
-  --border-mist: rgba(126, 212, 216, 0.22);
-  --border-sand: rgba(243, 210, 153, 0.35);
+  --surface-glass: rgba(9, 21, 41, 0.72);
+  --surface-glass-strong: rgba(11, 26, 50, 0.84);
+  --border-mist: rgba(126, 212, 216, 0.24);
+  --border-sand: rgba(243, 210, 153, 0.38);
 
   --text-moon: #F4F7FA;
   --text-mist: #B2C6D9;
@@ -51,7 +46,6 @@ body {
   line-height: 1.6;
   overflow-x: hidden;
   position: relative;
-  /* Gradiente continuo: espacio nocturno arriba -> mar y playa al bajar */
   background: linear-gradient(
     180deg,
     #050814 0%,
@@ -62,6 +56,10 @@ body {
     #2E383B 100%
   );
   min-height: 100vh;
+}
+
+.nowrap {
+  white-space: nowrap;
 }
 
 #confetti-canvas {
@@ -114,21 +112,21 @@ body {
 
 .moon-glow {
   position: absolute;
-  top: -70px;
-  right: -50px;
-  width: 280px;
-  height: 280px;
+  top: -80px;
+  right: -60px;
+  width: 260px;
+  height: 260px;
   border-radius: 50%;
   background: radial-gradient(circle, rgba(246, 227, 186, 0.22) 0%, rgba(126, 212, 216, 0.06) 45%, transparent 72%);
 }
 
 .crescent-moon {
   position: absolute;
-  top: 22px;
-  right: 22px;
-  width: 46px;
-  height: 46px;
-  opacity: 0.85;
+  top: 14px;
+  right: 16px;
+  width: 38px;
+  height: 38px;
+  opacity: 0.9;
   filter: drop-shadow(0 0 14px rgba(246, 227, 186, 0.45));
 }
 
@@ -141,7 +139,7 @@ body {
 .page-wrapper {
   position: relative;
   z-index: 2;
-  padding-bottom: 11rem; /* espacio para la orilla de la playa abajo */
+  padding-bottom: 12.5rem;
 }
 
 .container {
@@ -234,7 +232,7 @@ h1, h2, h3 {
   grid-template-columns: 1fr;
   gap: 1.75rem;
   align-items: center;
-  padding-top: 2rem;
+  padding-top: 4.25rem; /* espacio limpio debajo de la luna en móvil */
 }
 
 .hero-text {
@@ -418,6 +416,18 @@ h1, h2, h3 {
   transition: transform 0.4s ease;
 }
 
+.img-pos-top {
+  object-position: center 22%;
+}
+
+.img-pos-low {
+  object-position: center 75%;
+}
+
+.img-pos-grad {
+  object-position: center 32%;
+}
+
 .integrated-card:hover img,
 .bento-item:hover img {
   transform: scale(1.04);
@@ -456,16 +466,12 @@ h1, h2, h3 {
 
 .bento-wide {
   grid-column: span 2;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 4 / 3;
 }
 
 .bento-full {
   grid-column: span 2;
   aspect-ratio: 4 / 3;
-}
-
-.bento-full img {
-  object-position: center 35%;
 }
 
 /* ==================== FOOTER ==================== */
@@ -497,16 +503,32 @@ h1, h2, h3 {
   bottom: 0;
   left: 0;
   right: 0;
-  height: 280px;
+  height: 250px;
   pointer-events: none;
   z-index: 1;
   overflow: hidden;
 }
 
-.beach-svg {
+.beach-waves-svg {
   width: 100%;
   height: 100%;
   display: block;
+}
+
+.beach-prop {
+  position: absolute;
+  bottom: 0;
+  height: 210px;
+  width: auto;
+  pointer-events: none;
+}
+
+.beach-prop-left {
+  left: -8px;
+}
+
+.beach-prop-right {
+  right: -8px;
 }
 
 .wave-back {
@@ -518,29 +540,29 @@ h1, h2, h3 {
   animation: waveDriftFront 5.5s ease-in-out infinite alternate;
 }
 
-.palm-left {
-  transform-origin: 65px 345px;
+.palm-sway-left {
+  transform-origin: 36px 280px;
   animation: palmSway 6s ease-in-out infinite alternate;
 }
 
-.palm-right {
-  transform-origin: 1370px 350px;
+.palm-sway-right {
+  transform-origin: 144px 280px;
   animation: palmSway 6.5s ease-in-out infinite alternate-reverse;
 }
 
 @keyframes waveDriftBack {
-  0% { transform: translateX(-12px) translateY(0); }
-  100% { transform: translateX(12px) translateY(4px); }
+  0% { transform: translateX(-14px) translateY(0); }
+  100% { transform: translateX(14px) translateY(4px); }
 }
 
 @keyframes waveDriftFront {
-  0% { transform: translateX(10px) translateY(0); }
-  100% { transform: translateX(-10px) translateY(5px); }
+  0% { transform: translateX(12px) translateY(0); }
+  100% { transform: translateX(-12px) translateY(5px); }
 }
 
 @keyframes palmSway {
-  0% { transform: rotate(-1.5deg); }
-  100% { transform: rotate(2deg); }
+  0% { transform: rotate(-1.8deg); }
+  100% { transform: rotate(2.2deg); }
 }
 
 /* ==================== LIGHTBOX MODAL ==================== */
@@ -632,11 +654,23 @@ h1, h2, h3 {
   }
 
   .page-wrapper {
-    padding-bottom: 14rem;
+    padding-bottom: 15.5rem;
   }
 
   .beach-horizon {
-    height: 350px;
+    height: 330px;
+  }
+
+  .beach-prop {
+    height: 290px;
+  }
+
+  .beach-prop-left {
+    left: 16px;
+  }
+
+  .beach-prop-right {
+    right: 16px;
   }
 
   .hero {
@@ -667,18 +701,9 @@ h1, h2, h3 {
     padding: 2.5rem;
   }
 
-  /* 4-column balanced gallery:
-     Row 1: 2 wide (span 2 + span 2)
-     Row 2: 4 portraits (1 + 1 + 1 + 1)
-     Row 3: 1 full-width banner (span 4) */
   .bento-gallery {
     grid-template-columns: repeat(4, 1fr);
     gap: 1rem;
-  }
-
-  .bento-wide {
-    grid-column: span 2;
-    aspect-ratio: 16 / 10;
   }
 
   .bento-item {
@@ -686,6 +711,7 @@ h1, h2, h3 {
   }
 
   .bento-wide {
+    grid-column: span 2;
     aspect-ratio: 16 / 10;
   }
 
