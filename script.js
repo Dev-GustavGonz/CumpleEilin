@@ -18,6 +18,28 @@ document.addEventListener('DOMContentLoaded', () => {
   window.addEventListener('scroll', updateBgScroll, { passive: true });
   window.addEventListener('resize', updateBgScroll);
 
+  /* ==================== SECTION REVEAL ANIMATION ON SCROLL ==================== */
+  const fullSections = Array.from(document.querySelectorAll('.section-full'));
+  if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    fullSections.forEach((sec, idx) => {
+      if (idx > 0) sec.classList.add('is-pending');
+    });
+
+    const sectionObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.remove('is-pending');
+            entry.target.classList.add('is-visible');
+          }
+        });
+      },
+      { threshold: 0.14 }
+    );
+
+    fullSections.forEach((sec) => sectionObserver.observe(sec));
+  }
+
   /* ==================== YOUTUBE SONG PLAYER (DIOMEDES DÍAZ) ==================== */
   const musicBtn = document.getElementById('music-toggle-btn');
   const musicLabel = document.getElementById('music-btn-label');

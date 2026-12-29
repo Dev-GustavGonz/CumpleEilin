@@ -32,6 +32,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-snap-type: y proximity;
   -webkit-tap-highlight-color: transparent;
 }
 
@@ -172,6 +173,23 @@ body {
   display: flex;
   flex-direction: column;
   justify-content: center;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+/* Smooth section entrance animation on scroll */
+.section-full > * {
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.section-full.is-pending > * {
+  opacity: 0;
+  transform: translateY(28px) scale(0.985);
+}
+
+.section-full.is-visible > * {
+  opacity: 1;
+  transform: translateY(0) scale(1);
 }
 
 .container {
